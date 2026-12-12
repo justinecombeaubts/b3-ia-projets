@@ -25,5 +25,3 @@ Format conseillé : PNG, nommé `NN-ce-que-ça-montre.png`. Avant d'ajouter une 
 - [ ] Le canvas n8n en entier
 - [ ] Une exécution réussie (vue Executions)
 
-## dc-playoffs-j2
-- [ ] Deux ou trois écrans du site final (DA crème et violet)

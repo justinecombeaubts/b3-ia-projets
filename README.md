@@ -24,15 +24,6 @@ Portfolio : [mon-portfolio-justine-combeau.vercel.app](https://mon-portfolio-jus
 | [06 · Segmenter le marché et les cibles](tronc-commun/06-segmenter-les-cibles/) | Exercices de segmentation et de mapping | Dossier PDF |
 | [08 · Modélisation et stratégie IA](tronc-commun/08-modelisation-strategie-ia/) | Mini-TP Maison Duval et prototype « Guide des démarches » | PDF, prototype HTML |
 
-### DC Playoffs (décembre 2026)
-Compétition de l'école : une journée, un client réel, un livrable à rendre avant 16 h et un pitch de 5 minutes. **Résultat : mon équipe a fini 1re au choix du public et 2e de la finale jury.**
-
-| Jour | Client | Contenu |
-|---|---|---|
-| [J1](dc-playoffs/j1-activaction/) | Activ'Action | Documentation technique, maquette PWA, workflows GitHub Actions |
-| [J2](dc-playoffs/j2-alphaomega/) | Fondation AlphaOmega | Dossier de conception, récap de la piste « À vous la parole » |
-| [J3](dc-playoffs/j3-pass-ia/) | PASS-IA | Pitch, design system, vidéos de démo, prototype PWA |
-
 ## Sécurité et données
 - Aucun secret dans ce dépôt : les identifiants, webhooks, IDs de documents et IDs d'instance ont été retirés des exports n8n. Pour réimporter un workflow, il faut ajouter ses propres credentials.
 - Toutes les données de test (commentaires, CV, clients, adresses `@example`) sont **fictives**.

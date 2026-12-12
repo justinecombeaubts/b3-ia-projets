@@ -11,4 +11,3 @@ La plupart des projets tournent dans des outils sans adresse publique (n8n, Soft
 | `07-service-client-verdane/` | Workflow n8n service client Verdane |
 | `08-guide-demarches/` | Prototype « Guide des démarches » |
 | `10-flutterflow-cv/` | CV en application mobile FlutterFlow |
-| `dc-playoffs-j1/` à `dc-playoffs-j3/` | Maquettes et prototypes des DC Playoffs |
