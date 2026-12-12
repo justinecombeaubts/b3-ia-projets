@@ -7,6 +7,8 @@ Automatiser la veille technique de **DataLab**, le pôle data d'un grand groupe 
 
 **Code :** [github.com/justinecombeaubts/data-lab](https://github.com/justinecombeaubts/data-lab)
 
+- `workflow-veille-github-actions.yml` : ma partie, l'automatisation. Elle se lance du lundi au vendredi à 7 h (heure de Paris), avec un garde-fou pour ne passer qu'une fois par matin. Elle teste le moteur de tri, lit les flux, note les articles avec l'IA, enregistre le digest et republie le site. La clé de l'IA reste dans les secrets GitHub.
+
 - `Soutenance_Veille_DataLab.pptx` et `Pitch_Soutenance_DataLab.pdf` : la soutenance.
 - `Mission_DataLab_Equipe.pdf` : contrat, rôles et organisation de l'équipe.
 - `blind-test-DataLab.xlsx` : blind test de la pertinence (7/10, puis 9/10 après réglage).
