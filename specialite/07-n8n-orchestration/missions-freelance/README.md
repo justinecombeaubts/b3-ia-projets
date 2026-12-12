@@ -9,6 +9,8 @@ Ce que fait le workflow, chaque matin :
 4. le duo valide sur **Discord** (formulaire d'attente de 48 h) ;
 5. si c'est validé, la candidature part par **Gmail** ; les missions écartées sont récapitulées sur un second salon.
 
-- `workflow-missions-freelance.json` : export n8n (sans credentials).
+- `workflow-missions-freelance.json` : export n8n de la version finale (sans credentials).
+
+Aperçu sur Discord : [`captures/07-missions-freelance`](../../../captures/07-missions-freelance/).
 - `Presentation_workflow_missions_freelance_Justine_Combeau.pptx` : présentation.
 - `Pitch_client_duo_Kairn_Justine_Combeau.pdf` : pitch au client.

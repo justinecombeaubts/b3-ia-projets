@@ -1,84 +1,84 @@
 {
-  "name": "Missions freelance · partie IA · v3 écartées",
+  "name": "Missions freelance",
   "nodes": [
     {
       "parameters": {
         "content": "## ÉTAPE 01 — SOURCING & QUALIFICATION\n\n10 offres **fictives** → paramètres du duo → score /10 → sélection Good/Hot → contrôle des doublons → une mission à traiter.",
-        "width": 1990,
         "height": 690,
+        "width": 1990,
         "color": 4
       },
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -550,
-        60
+        -720,
+        2160
       ],
-      "id": "7e451490-fa5a-4d4f-a2c7-46e6d2041f9c",
+      "id": "8769516a-567f-4675-af37-2b907c411196",
       "name": "Note — Étape 1"
     },
     {
       "parameters": {
         "content": "## ÉTAPE 02 — LECTURE & ADAPTATION DU CV\n\nTéléchargement du **CV duo** depuis Drive, extraction PDF, puis génération des champs du CV et du message par Gemini.",
-        "width": 970,
         "height": 690,
+        "width": 970,
         "color": 5
       },
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        1530,
-        60
+        1376,
+        2160
       ],
-      "id": "aec0d487-be0b-4f21-aa6d-bdf6c4b35ac3",
+      "id": "09de7ada-7567-4542-9264-92ad4d9f3ad8",
       "name": "Note — Étape 2"
     },
     {
       "parameters": {
         "content": "## ÉTAPE 03 — CRÉATION DU PDF & DISCORD\n\nEnregistrement de la mission → copie du modèle Google Docs → remplacement des champs → export **PDF** → alerte Discord.",
-        "width": 1410,
         "height": 690,
+        "width": 1410,
         "color": 6
       },
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        2580,
-        60
+        2416,
+        2160
       ],
-      "id": "d970da55-a7bc-4b54-901f-d860b763a91d",
+      "id": "e73b4f43-8edd-444e-8c4a-b6834cbb9546",
       "name": "Note — Étape 3"
     },
     {
       "parameters": {
         "content": "## ÉTAPE 04 — VALIDATION & SUIVI\n\nDécision humaine → préparation de la candidature → récupération du PDF → Gmail (si approuvé) → mise à jour du statut.",
-        "width": 1840,
         "height": 690,
+        "width": 1840,
         "color": 3
       },
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        4070,
-        60
+        3904,
+        2160
       ],
-      "id": "VOTRE_ID_GOOGLE",
+      "id": "c38789d6-ab40-46b1-9a1b-f93928b36807",
       "name": "Note — Étape 4"
     },
     {
       "parameters": {
-        "content": "## ÉTAPE 05 — MISSIONS ÉCARTÉES (score < 5)\n\nAnti-doublon → enregistrement dans **missions_ecartees** → un seul récap sur un salon Discord dédié. En période creuse, le duo peut les consulter en dernier recours.",
-        "width": 1340,
+        "content": "## ÉTAPE 05 — MISSIONS ÉCARTÉES (score < 5) - Bonus\n\nAnti-doublon → enregistrement dans **missions_ecartees** → un seul récap sur un salon Discord dédié. En période creuse, le duo peut les consulter en dernier recours.",
         "height": 400,
+        "width": 1340,
         "color": 2
       },
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        700,
-        800
+        544,
+        2912
       ],
-      "id": "dda25da0-5118-4c39-bd9c-8196e02acc56",
+      "id": "aad15ebe-fa66-48d3-b192-0a72ed6c6bbc",
       "name": "Note — Étape 5"
     },
     {
@@ -97,10 +97,10 @@
       "type": "n8n-nodes-base.googleDrive",
       "typeVersion": 3,
       "position": [
-        2900,
-        350
+        2736,
+        2464
       ],
-      "id": "733c81b0-8e57-432d-a6b9-38479a0169af",
+      "id": "7822b2a9-9eeb-44d6-b9b6-da6f4117a035",
       "name": "Copier le modèle CV"
     },
     {
@@ -133,10 +133,10 @@
       "type": "n8n-nodes-base.googleDocs",
       "typeVersion": 2,
       "position": [
-        3150,
-        350
+        2992,
+        2464
       ],
-      "id": "cc3430dd-94af-4635-889c-677547afc2a2",
+      "id": "a7310449-0bc5-4c74-8d31-8dd7dd77788b",
       "name": "Remplir le CV"
     },
     {
@@ -159,10 +159,10 @@
       "type": "n8n-nodes-base.googleDrive",
       "typeVersion": 3,
       "position": [
-        3400,
-        350
+        3248,
+        2464
       ],
-      "id": "707683ed-83ee-4495-8e9f-002b8b7b4b8f",
+      "id": "395c67c3-73e7-44a9-ac6b-90335f41ac3f",
       "name": "Exporter le CV en PDF"
     },
     {
@@ -185,10 +185,10 @@
       "type": "n8n-nodes-base.googleDrive",
       "typeVersion": 3,
       "position": [
-        4980,
-        300
+        4816,
+        2400
       ],
-      "id": "50601e11-393b-404c-9a0a-6193d8210706",
+      "id": "d1594ce0-a74c-4fdc-b40d-52b1c2dd8d69",
       "name": "Récupérer le CV PDF"
     },
     {
@@ -198,10 +198,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        -240,
-        350
+        -400,
+        2464
       ],
-      "id": "e7f0747b-91f1-45c2-8192-5a0909a5f838",
+      "id": "305e15b2-fb7d-45f7-9bd2-40ab1a36720e",
       "name": "Missions de test"
     },
     {
@@ -240,10 +240,10 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
       "position": [
-        0,
-        350
+        -160,
+        2464
       ],
-      "id": "bf80008e-f847-4690-a50f-b3b8008ac626",
+      "id": "531c6e1b-8c14-46dc-8025-adce645dc03a",
       "name": "Paramètres du duo"
     },
     {
@@ -254,10 +254,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        240,
-        350
+        80,
+        2464
       ],
-      "id": "61119254-8ca9-445f-8824-3f61f1f2560e",
+      "id": "59c45ebf-5bc8-4d05-a3ba-ee886006a7d1",
       "name": "Calculer le score"
     },
     {
@@ -278,10 +278,10 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
       "position": [
-        480,
-        350
+        320,
+        2464
       ],
-      "id": "5da4d712-8575-44e3-bb0f-05b0a9a37df5",
+      "id": "8fa4cba3-4e6b-4796-86af-08d7b0178233",
       "name": "Niveau"
     },
     {
@@ -312,10 +312,10 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        720,
-        350
+        560,
+        2464
       ],
-      "id": "d6c78aac-0ad6-4aa2-a772-b988a964d642",
+      "id": "8f76a270-74bb-4e31-acc5-97593f41f819",
       "name": "Score ≥ 5"
     },
     {
@@ -323,10 +323,10 @@
       "type": "n8n-nodes-base.limit",
       "typeVersion": 1,
       "position": [
-        1200,
-        350
+        1040,
+        2464
       ],
-      "id": "e860a954-7362-4279-9e8e-17561054070a",
+      "id": "7d2a400f-07bd-4b7a-ab9b-2a0225ae61e1",
       "name": "Une mission à la fois"
     },
     {
@@ -344,10 +344,10 @@
       "type": "n8n-nodes-base.googleDrive",
       "typeVersion": 3,
       "position": [
-        1610,
-        350
+        1456,
+        2464
       ],
-      "id": "48d9d8f9-6da4-4d00-848a-226d618c1139",
+      "id": "d06b83c5-8e81-42b3-a7c7-74e60c8237cd",
       "name": "Télécharger le CV du duo"
     },
     {
@@ -358,10 +358,10 @@
       "type": "n8n-nodes-base.extractFromFile",
       "typeVersion": 1.2,
       "position": [
-        1880,
-        350
+        1728,
+        2464
       ],
-      "id": "f357b0a0-d79b-425f-9289-d3d001c42b2f",
+      "id": "bf1b5ac8-0510-43da-9ec8-25fe57a33c1a",
       "name": "Lire le CV"
     },
     {
@@ -398,10 +398,10 @@
       "type": "@n8n/n8n-nodes-langchain.informationExtractor",
       "typeVersion": 1.2,
       "position": [
-        2150,
-        350
+        1984,
+        2464
       ],
-      "id": "ca2e4a9a-7285-47b1-b4d4-e4c5f31d8ce4",
+      "id": "dde011f7-3998-4620-85cf-a0aa0b9cc75a",
       "name": "Générer le CV et le message"
     },
     {
@@ -413,10 +413,10 @@
       "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
       "typeVersion": 1.2,
       "position": [
-        2150,
-        545
+        1984,
+        2656
       ],
-      "id": "e38bd04c-0e04-44a6-8f94-0c9e97e74e7e",
+      "id": "0042f274-6b3e-4f59-9f6a-7a72fd38bc13",
       "name": "Google Gemini Chat Model"
     },
     {
@@ -426,7 +426,7 @@
           "value": "nvXHGjDnJOOrnSKA",
           "mode": "list",
           "cachedResultName": "missions_traitees",
-          "cachedResultUrl": "/projects/8v0CGoaa6H5C027Q/datatables/nvXHGjDnJOOrnSKA"
+          "cachedResultUrl": "/projects/VOTRE_PROJET/datatables/nvXHGjDnJOOrnSKA"
         },
         "columns": {
           "mappingMode": "defineBelow",
@@ -542,10 +542,10 @@
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1.1,
       "position": [
-        2650,
-        350
+        2496,
+        2464
       ],
-      "id": "dfa0fce7-48a1-4172-960b-9040d09bf27b",
+      "id": "4a88339a-4b18-419e-9263-f8c027d6406d",
       "name": "Enregistrer la mission"
     },
     {
@@ -562,10 +562,10 @@
       "type": "n8n-nodes-base.discord",
       "typeVersion": 2,
       "position": [
-        3650,
-        350
+        3488,
+        2464
       ],
-      "id": "VOTRE_ID_GOOGLE",
+      "id": "30dfd01f-c2f9-48c2-b7fc-e421a4073c4f",
       "name": "Prévenir le duo sur Discord"
     },
     {
@@ -604,10 +604,10 @@
       "type": "n8n-nodes-base.wait",
       "typeVersion": 1.1,
       "position": [
-        4140,
-        350
+        3984,
+        2464
       ],
-      "id": "8c4b9549-73e4-4c12-83ad-80916fb7d6b6",
+      "id": "b830a3ff-337e-45e9-b472-516258c099f1",
       "name": "Attendre la validation"
     },
     {
@@ -637,10 +637,10 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.4,
       "position": [
-        4420,
-        350
+        4256,
+        2464
       ],
-      "id": "2bd5f755-02a2-448d-855c-81a5cb6fcbc7",
+      "id": "38bce373-2585-42ba-9936-5b9e4645f9c0",
       "name": "Mission approuvée ?"
     },
     {
@@ -672,10 +672,10 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
       "position": [
-        4700,
-        300
+        4544,
+        2400
       ],
-      "id": "53d18015-a51b-436c-b925-a00a60ea7a53",
+      "id": "da6f9502-d43d-43c1-b6e0-565a93e01df8",
       "name": "Préparer le mail"
     },
     {
@@ -697,10 +697,10 @@
       "type": "n8n-nodes-base.gmail",
       "typeVersion": 2.2,
       "position": [
-        5260,
-        300
+        5104,
+        2400
       ],
-      "id": "79f3f268-91ec-4fca-9480-32e3c5fd8bce",
+      "id": "e15f24c4-ced8-45ca-9871-809b1eabbd0c",
       "name": "Envoyer la candidature"
     },
     {
@@ -711,7 +711,7 @@
           "value": "nvXHGjDnJOOrnSKA",
           "mode": "list",
           "cachedResultName": "missions_traitees",
-          "cachedResultUrl": "/projects/8v0CGoaa6H5C027Q/datatables/nvXHGjDnJOOrnSKA"
+          "cachedResultUrl": "/projects/VOTRE_PROJET/datatables/nvXHGjDnJOOrnSKA"
         },
         "filters": {
           "conditions": [
@@ -828,10 +828,10 @@
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1.1,
       "position": [
-        5540,
-        510
+        5376,
+        2624
       ],
-      "id": "9c4936fa-8a4c-4383-a54b-bf004bdbfdb8",
+      "id": "4aae1886-e9e9-4b6a-bc9f-e83cd74a15e8",
       "name": "Mettre à jour la mission"
     },
     {
@@ -842,7 +842,7 @@
           "value": "nvXHGjDnJOOrnSKA",
           "mode": "list",
           "cachedResultName": "missions_traitees",
-          "cachedResultUrl": "/projects/8v0CGoaa6H5C027Q/datatables/nvXHGjDnJOOrnSKA"
+          "cachedResultUrl": "/projects/VOTRE_PROJET/datatables/nvXHGjDnJOOrnSKA"
         },
         "filters": {
           "conditions": [
@@ -856,10 +856,10 @@
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1.1,
       "position": [
-        960,
-        350
+        800,
+        2464
       ],
-      "id": "5252dc33-ebee-4048-b4a9-a2da5058093b",
+      "id": "92357983-f37b-4bac-b55a-b57ea97d4386",
       "name": "Déjà traitée ?"
     },
     {
@@ -875,10 +875,10 @@
       "type": "n8n-nodes-base.scheduleTrigger",
       "typeVersion": 1.4,
       "position": [
-        -480,
-        350
+        -640,
+        2464
       ],
-      "id": "6cbe0779-a6f7-4917-9d7b-48c72d82e817",
+      "id": "d65d5439-7fcc-4353-ae73-deb7208998eb",
       "name": "Chaque matin"
     },
     {
@@ -886,8 +886,10 @@
         "operation": "rowNotExists",
         "dataTableId": {
           "__rl": true,
-          "value": "CHOISIS_LA_TABLE_missions_ecartees",
-          "mode": "id"
+          "value": "Y0yIynPRp0oqRaR1",
+          "mode": "list",
+          "cachedResultName": "missions_ecartees",
+          "cachedResultUrl": "/projects/VOTRE_PROJET/datatables/Y0yIynPRp0oqRaR1"
         },
         "filters": {
           "conditions": [
@@ -901,18 +903,20 @@
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1.1,
       "position": [
-        960,
-        1000
+        800,
+        3104
       ],
-      "id": "04c31c7c-74a3-4463-b5ee-e494335583b3",
+      "id": "f95af945-d9ae-4bfa-8090-c802b0693e64",
       "name": "Déjà écartée ?"
     },
     {
       "parameters": {
         "dataTableId": {
           "__rl": true,
-          "value": "CHOISIS_LA_TABLE_missions_ecartees",
-          "mode": "id"
+          "value": "Y0yIynPRp0oqRaR1",
+          "mode": "list",
+          "cachedResultName": "missions_ecartees",
+          "cachedResultUrl": "/projects/VOTRE_PROJET/datatables/Y0yIynPRp0oqRaR1"
         },
         "columns": {
           "mappingMode": "defineBelow",
@@ -921,9 +925,9 @@
             "titre": "={{ $('Déjà écartée ?').item.json.titre }}",
             "entreprise": "={{ $('Déjà écartée ?').item.json.entreprise }}",
             "score": "={{ $('Déjà écartée ?').item.json.score }}",
-            "competences_communes": "={{ ($('Déjà écartée ?').item.json.competences_communes || []).join(', ') }}",
             "contact_email": "={{ $('Déjà écartée ?').item.json.contact_email }}",
-            "date": "={{ $now.toISO() }}"
+            "date": "={{ $now.toISO() }}",
+            "competence_communes": "={{ ($('Déjà écartée ?').item.json.competences_communes || []).join(', ') }}"
           },
           "matchingColumns": [],
           "schema": [
@@ -968,8 +972,8 @@
               "removed": false
             },
             {
-              "id": "competences_communes",
-              "displayName": "competences_communes",
+              "id": "competence_communes",
+              "displayName": "competence_communes",
               "required": false,
               "defaultMatch": false,
               "display": true,
@@ -1006,10 +1010,10 @@
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1.1,
       "position": [
-        1220,
-        1000
+        1056,
+        3104
       ],
-      "id": "25f8a025-6e51-4fd5-9b8a-7b3b68f2a8a8",
+      "id": "6a561d0f-c352-4690-84fe-46664a386c65",
       "name": "Enregistrer la mission écartée"
     },
     {
@@ -1019,10 +1023,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1480,
-        1000
+        1328,
+        3104
       ],
-      "id": "3be41ec8-04c2-4308-b40f-6d237c0f2892",
+      "id": "00d89757-fe16-4061-a690-7053213dfadd",
       "name": "Préparer l'alerte écartées"
     },
     {
@@ -1034,10 +1038,10 @@
       "type": "n8n-nodes-base.discord",
       "typeVersion": 2,
       "position": [
-        1740,
-        1000
+        1584,
+        3104
       ],
-      "id": "7de6d44c-290c-4aac-87cc-4e21a0d8b187",
+      "id": "95f3131a-5005-4de8-b49f-c7778be31836",
       "name": "Alerter : missions écartées"
     }
   ],
