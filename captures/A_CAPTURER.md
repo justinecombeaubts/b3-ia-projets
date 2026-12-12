@@ -8,8 +8,8 @@ Format conseillé : PNG, nommé `NN-ce-que-ça-montre.png`. Avant d'ajouter une 
 
 ## 02-nocturne-tech-softr
 - [x] Le formulaire public « Faire une demande » (6 étapes)
-- [ ] La table Demandes dans l'admin Softr (données de test)
-- [ ] La liste des workflows Softr publiés
+- [x] Les tables Demandes (e-mails floutés), Journal et Messages
+- [x] Les workflows Softr (6 captures)
 - [x] Les notifications Discord (nouvelle demande, nouveau message client)
 - [ ] Une alerte reçue sur le salon Discord #alerte (panne Gmail captée)
 - [ ] L'accusé de réception reçu dans Gmail (adresse masquée)
