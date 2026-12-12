@@ -1,0 +1,102 @@
+{
+  "id": "9d6a39f8-2ee7-4acc-8a5b-d260d316af64",
+  "name": "Utilisateurs internes",
+  "primaryFieldId": "y2frw",
+  "fields": [
+    {
+      "id": "y2frw",
+      "name": "Nom",
+      "type": "SINGLE_LINE_TEXT",
+      "allowMultipleEntries": false,
+      "required": false,
+      "readonly": false,
+      "createOnly": false,
+      "aiOnly": false,
+      "defaultValue": null,
+      "options": {
+        "minLength": 0,
+        "maxLength": 2147483647
+      }
+    },
+    {
+      "id": "Bex5J",
+      "name": "Email",
+      "type": "EMAIL",
+      "allowMultipleEntries": false,
+      "required": false,
+      "readonly": false,
+      "createOnly": false,
+      "aiOnly": false,
+      "defaultValue": null,
+      "options": {}
+    },
+    {
+      "id": "sIasJ",
+      "name": "Role",
+      "type": "SELECT",
+      "allowMultipleEntries": false,
+      "required": false,
+      "readonly": false,
+      "createOnly": false,
+      "aiOnly": false,
+      "defaultValue": null,
+      "options": {
+        "allowToAddNewChoice": true,
+        "filters": null,
+        "choices": [
+          {
+            "id": "568d6052-3e00-4281-95a4-0ba2b7c98227",
+            "label": "Administrateur",
+            "color": "#4f46e5"
+          }
+        ]
+      }
+    },
+    {
+      "id": "D58CH",
+      "name": "Record ID",
+      "type": "RECORD_ID",
+      "allowMultipleEntries": false,
+      "required": false,
+      "readonly": true,
+      "createOnly": false,
+      "aiOnly": false,
+      "defaultValue": null,
+      "options": {}
+    },
+    {
+      "id": "6qtNI",
+      "name": "Created",
+      "type": "CREATED_AT",
+      "allowMultipleEntries": false,
+      "required": false,
+      "readonly": true,
+      "createOnly": false,
+      "aiOnly": false,
+      "defaultValue": null,
+      "options": {
+        "precision": "DATETIME",
+        "useRelativeDatetimeFormat": false,
+        "timezoneType": "FIXED",
+        "timezone": "DEFAULT"
+      }
+    },
+    {
+      "id": "yo2x6",
+      "name": "Last Modified",
+      "type": "UPDATED_AT",
+      "allowMultipleEntries": false,
+      "required": false,
+      "readonly": true,
+      "createOnly": false,
+      "aiOnly": false,
+      "defaultValue": null,
+      "options": {
+        "precision": "DATETIME",
+        "useRelativeDatetimeFormat": false,
+        "timezoneType": "FIXED",
+        "timezone": "DEFAULT"
+      }
+    }
+  ]
+}

@@ -1,0 +1,581 @@
+{
+  "id": "58877e9e-6197-4940-81cf-d5a46f108921",
+  "name": "Demandes",
+  "primaryFieldId": "uwRT3",
+  "fields": [
+    {
+      "id": "uwRT3",
+      "name": "id",
+      "type": "SINGLE_LINE_TEXT",
+      "allowMultipleEntries": false,
+      "required": false,
+      "readonly": false,
+      "createOnly": false,
+      "aiOnly": false,
+      "defaultValue": null,
+      "options": {
+        "minLength": 0,
+        "maxLength": 2147483647
+      }
+    },
+    {
+      "id": "Tr7Cp",
+      "name": "type",
+      "type": "SELECT",
+      "allowMultipleEntries": false,
+      "required": false,
+      "readonly": false,
+      "createOnly": false,
+      "aiOnly": false,
+      "defaultValue": null,
+      "options": {
+        "allowToAddNewChoice": true,
+        "filters": null,
+        "choices": [
+          {
+            "id": "04b2ac27-037e-4686-873b-a07e1cd2e95c",
+            "label": "Devis",
+            "color": "#eeeeee"
+          },
+          {
+            "id": "b5edd86d-2e46-437b-89ab-065863891596",
+            "label": "Info",
+            "color": "#eeeeee"
+          },
+          {
+            "id": "6c2c0194-a37b-41eb-b748-ddab4482d4fe",
+            "label": "Commande",
+            "color": "#eeeeee"
+          }
+        ]
+      }
+    },
+    {
+      "id": "SdlMZ",
+      "name": "nom",
+      "type": "SINGLE_LINE_TEXT",
+      "allowMultipleEntries": false,
+      "required": false,
+      "readonly": false,
+      "createOnly": false,
+      "aiOnly": false,
+      "defaultValue": null,
+      "options": {
+        "minLength": 0,
+        "maxLength": 2147483647
+      }
+    },
+    {
+      "id": "RaCe4",
+      "name": "email",
+      "type": "EMAIL",
+      "allowMultipleEntries": false,
+      "required": false,
+      "readonly": false,
+      "createOnly": false,
+      "aiOnly": false,
+      "defaultValue": null,
+      "options": {}
+    },
+    {
+      "id": "OtmqB",
+      "name": "entreprise",
+      "type": "SINGLE_LINE_TEXT",
+      "allowMultipleEntries": false,
+      "required": false,
+      "readonly": false,
+      "createOnly": false,
+      "aiOnly": false,
+      "defaultValue": null,
+      "options": {
+        "minLength": 0,
+        "maxLength": 2147483647
+      }
+    },
+    {
+      "id": "U2MoK",
+      "name": "service",
+      "type": "SELECT",
+      "allowMultipleEntries": true,
+      "required": false,
+      "readonly": false,
+      "createOnly": false,
+      "aiOnly": false,
+      "defaultValue": null,
+      "options": {
+        "allowToAddNewChoice": true,
+        "filters": null,
+        "choices": [
+          {
+            "id": "c8432091-9bc8-407c-bdc0-0bf667af94d8",
+            "label": "Site vitrine — 900 €",
+            "color": "#eeeeee"
+          },
+          {
+            "id": "c7e75ddb-c362-4747-bb36-8c4e64ec658f",
+            "label": "Automatisation n8n — 450 €",
+            "color": "#eeeeee"
+          },
+          {
+            "id": "eff19f57-96a1-42f6-9e24-fb3a1a604ce0",
+            "label": "Chatbot IA — 650 €",
+            "color": "#eeeeee"
+          }
+        ]
+      }
+    },
+    {
+      "id": "8mh8E",
+      "name": "message",
+      "type": "LONG_TEXT",
+      "allowMultipleEntries": false,
+      "required": false,
+      "readonly": false,
+      "createOnly": false,
+      "aiOnly": false,
+      "defaultValue": null,
+      "options": {
+        "type": "TEXT"
+      }
+    },
+    {
+      "id": "TyFfa",
+      "name": "budget",
+      "type": "CURRENCY",
+      "allowMultipleEntries": false,
+      "required": false,
+      "readonly": false,
+      "createOnly": false,
+      "aiOnly": false,
+      "defaultValue": null,
+      "options": {
+        "precision": 2,
+        "min": -2147483648,
+        "max": 2147483647,
+        "isoCode": null,
+        "customSymbol": "€",
+        "showAs": "SYMBOL",
+        "showThousandSeparator": true,
+        "thousandSeparatorLocale": "DEFAULT",
+        "largeNumberAbbreviation": "NONE",
+        "symbolOrCodePosition": "BEFORE"
+      }
+    },
+    {
+      "id": "epmkr",
+      "name": "délai",
+      "type": "SINGLE_LINE_TEXT",
+      "allowMultipleEntries": false,
+      "required": false,
+      "readonly": false,
+      "createOnly": false,
+      "aiOnly": false,
+      "defaultValue": null,
+      "options": {
+        "minLength": 0,
+        "maxLength": 2147483647
+      }
+    },
+    {
+      "id": "UWyjJ",
+      "name": "statut",
+      "type": "SELECT",
+      "allowMultipleEntries": false,
+      "required": false,
+      "readonly": false,
+      "createOnly": false,
+      "aiOnly": false,
+      "defaultValue": null,
+      "options": {
+        "allowToAddNewChoice": true,
+        "filters": null,
+        "choices": [
+          {
+            "id": "92cec141-881d-4033-bbf3-8e7c1a5071f1",
+            "label": "Nouveau",
+            "color": "#eeeeee"
+          },
+          {
+            "id": "d3eef1c3-939a-4a3d-be5e-72bda33252ba",
+            "label": "Devis envoyé",
+            "color": "#eeeeee"
+          },
+          {
+            "id": "b50de09b-2f01-47dc-891d-2bcd5a4217ed",
+            "label": "Relancé",
+            "color": "#eeeeee"
+          },
+          {
+            "id": "7ece57f6-ed13-4e83-baba-584b18f3f70b",
+            "label": "Accepté",
+            "color": "#eeeeee"
+          },
+          {
+            "id": "300f2a01-d4cf-4011-b283-786c4c3ae522",
+            "label": "Payé",
+            "color": "#eeeeee"
+          },
+          {
+            "id": "98f645f6-2430-4300-ad8c-976980b48387",
+            "label": "Clos",
+            "color": "#eeeeee"
+          },
+          {
+            "id": "ab8924e0-69e0-49fe-8543-6c244dec3f47",
+            "label": "Erreur",
+            "color": "#eeeeee"
+          }
+        ]
+      }
+    },
+    {
+      "id": "AaIxh",
+      "name": "date_creation",
+      "type": "SINGLE_LINE_TEXT",
+      "allowMultipleEntries": false,
+      "required": false,
+      "readonly": false,
+      "createOnly": false,
+      "aiOnly": false,
+      "defaultValue": null,
+      "options": {
+        "minLength": 0,
+        "maxLength": 2147483647
+      }
+    },
+    {
+      "id": "iVfAz",
+      "name": "date_relance",
+      "type": "SINGLE_LINE_TEXT",
+      "allowMultipleEntries": false,
+      "required": false,
+      "readonly": false,
+      "createOnly": false,
+      "aiOnly": false,
+      "defaultValue": null,
+      "options": {
+        "minLength": 0,
+        "maxLength": 2147483647
+      }
+    },
+    {
+      "id": "E9oMf",
+      "name": "Created At",
+      "type": "CREATED_AT",
+      "allowMultipleEntries": false,
+      "required": true,
+      "readonly": true,
+      "createOnly": false,
+      "aiOnly": false,
+      "defaultValue": null,
+      "options": {
+        "precision": "DATETIME",
+        "useRelativeDatetimeFormat": false,
+        "timezoneType": "FIXED",
+        "timezone": "DEFAULT"
+      }
+    },
+    {
+      "id": "swYS5",
+      "name": "date_devis_envoi",
+      "type": "DATETIME",
+      "allowMultipleEntries": false,
+      "required": false,
+      "readonly": false,
+      "createOnly": false,
+      "aiOnly": false,
+      "defaultValue": null,
+      "options": {
+        "precision": "DATETIME",
+        "useRelativeDatetimeFormat": false,
+        "timezoneType": "FIXED",
+        "timezone": "DEFAULT",
+        "format": null
+      }
+    },
+    {
+      "id": "mikYw",
+      "name": "date_relance_effective",
+      "type": "DATETIME",
+      "allowMultipleEntries": false,
+      "required": false,
+      "readonly": false,
+      "createOnly": false,
+      "aiOnly": false,
+      "defaultValue": null,
+      "options": {
+        "precision": "DATETIME",
+        "useRelativeDatetimeFormat": false,
+        "timezoneType": "FIXED",
+        "timezone": "DEFAULT",
+        "format": null
+      }
+    },
+    {
+      "id": "G18F9",
+      "name": "lien_paiement_test",
+      "type": "URL",
+      "allowMultipleEntries": false,
+      "required": false,
+      "readonly": false,
+      "createOnly": false,
+      "aiOnly": false,
+      "defaultValue": null,
+      "options": {}
+    },
+    {
+      "id": "4Jw6S",
+      "name": "erreur_automatisation",
+      "type": "LONG_TEXT",
+      "allowMultipleEntries": false,
+      "required": false,
+      "readonly": false,
+      "createOnly": false,
+      "aiOnly": false,
+      "defaultValue": null,
+      "options": {
+        "type": "TEXT"
+      }
+    },
+    {
+      "id": "qpVQf",
+      "name": "nombre_relances",
+      "type": "NUMBER",
+      "allowMultipleEntries": false,
+      "required": false,
+      "readonly": false,
+      "createOnly": false,
+      "aiOnly": false,
+      "defaultValue": null,
+      "options": {
+        "precision": 0,
+        "min": 0,
+        "max": 2147483647,
+        "showThousandSeparator": true,
+        "thousandSeparatorLocale": "en-US",
+        "largeNumberAbbreviation": "NONE",
+        "prefix": null,
+        "suffix": null
+      }
+    },
+    {
+      "id": "6sCtb",
+      "name": "decision",
+      "type": "SELECT",
+      "allowMultipleEntries": false,
+      "required": false,
+      "readonly": false,
+      "createOnly": false,
+      "aiOnly": false,
+      "defaultValue": null,
+      "options": {
+        "allowToAddNewChoice": true,
+        "filters": null,
+        "choices": [
+          {
+            "id": "0b639c67-c3aa-4e67-a35a-1bac109310e0",
+            "label": "À traiter",
+            "color": "#D9B9C2"
+          },
+          {
+            "id": "640a877e-bd09-4b92-8415-5624051837e8",
+            "label": "Délai proposé",
+            "color": "#CFAE87"
+          },
+          {
+            "id": "2d154e92-ecd7-4409-bf99-de8d82cff3ca",
+            "label": "Validée",
+            "color": "#7A9E83"
+          },
+          {
+            "id": "ec9fe24a-14eb-4719-9f7f-270ff8d8a20e",
+            "label": "Refusée",
+            "color": "#C96A75"
+          }
+        ]
+      }
+    },
+    {
+      "id": "njhJ2",
+      "name": "date_validation",
+      "type": "DATETIME",
+      "allowMultipleEntries": false,
+      "required": false,
+      "readonly": false,
+      "createOnly": false,
+      "aiOnly": false,
+      "defaultValue": null,
+      "options": {
+        "precision": "DATETIME",
+        "useRelativeDatetimeFormat": false,
+        "timezoneType": "FIXED",
+        "timezone": "DEFAULT",
+        "format": null
+      }
+    },
+    {
+      "id": "BnL3X",
+      "name": "date_fin_prevue",
+      "type": "DATETIME",
+      "allowMultipleEntries": false,
+      "required": false,
+      "readonly": false,
+      "createOnly": false,
+      "aiOnly": false,
+      "defaultValue": null,
+      "options": {
+        "precision": "DATETIME",
+        "useRelativeDatetimeFormat": false,
+        "timezoneType": "FIXED",
+        "timezone": "DEFAULT",
+        "format": null
+      }
+    },
+    {
+      "id": "7IwSr",
+      "name": "date_proposition_delai",
+      "type": "DATETIME",
+      "allowMultipleEntries": false,
+      "required": false,
+      "readonly": false,
+      "createOnly": false,
+      "aiOnly": false,
+      "defaultValue": null,
+      "options": {
+        "precision": "DATETIME",
+        "useRelativeDatetimeFormat": false,
+        "timezoneType": "FIXED",
+        "timezone": "DEFAULT",
+        "format": null
+      }
+    },
+    {
+      "id": "i7Uhm",
+      "name": "note_decision",
+      "type": "LONG_TEXT",
+      "allowMultipleEntries": false,
+      "required": false,
+      "readonly": false,
+      "createOnly": false,
+      "aiOnly": false,
+      "defaultValue": null,
+      "options": {
+        "type": "TEXT"
+      }
+    },
+    {
+      "id": "l1NPK",
+      "name": "date_accuse_reception",
+      "type": "DATETIME",
+      "allowMultipleEntries": false,
+      "required": false,
+      "readonly": false,
+      "createOnly": false,
+      "aiOnly": false,
+      "defaultValue": null,
+      "options": {
+        "precision": "DATETIME",
+        "useRelativeDatetimeFormat": false,
+        "timezoneType": "FIXED",
+        "timezone": "DEFAULT",
+        "format": null
+      }
+    },
+    {
+      "id": "ctln4",
+      "name": "evenement_agenda_id",
+      "type": "SINGLE_LINE_TEXT",
+      "allowMultipleEntries": false,
+      "required": false,
+      "readonly": false,
+      "createOnly": false,
+      "aiOnly": false,
+      "defaultValue": null,
+      "options": {
+        "minLength": 0,
+        "maxLength": 2147483647
+      }
+    },
+    {
+      "id": "x5I1O",
+      "name": "notification_discord_id",
+      "type": "SINGLE_LINE_TEXT",
+      "allowMultipleEntries": false,
+      "required": false,
+      "readonly": false,
+      "createOnly": false,
+      "aiOnly": false,
+      "defaultValue": null,
+      "options": {
+        "minLength": 0,
+        "maxLength": 2147483647
+      }
+    },
+    {
+      "id": "OIOb4",
+      "name": "decision_par",
+      "type": "EMAIL",
+      "allowMultipleEntries": false,
+      "required": false,
+      "readonly": false,
+      "createOnly": false,
+      "aiOnly": false,
+      "defaultValue": null,
+      "options": {}
+    },
+    {
+      "id": "RdQ0d",
+      "name": "decision_modifiee_le",
+      "type": "DATETIME",
+      "allowMultipleEntries": false,
+      "required": false,
+      "readonly": false,
+      "createOnly": false,
+      "aiOnly": false,
+      "defaultValue": null,
+      "options": {
+        "precision": "DATETIME",
+        "useRelativeDatetimeFormat": false,
+        "timezoneType": "FIXED",
+        "timezone": "DEFAULT",
+        "format": null
+      }
+    },
+    {
+      "id": "idclf",
+      "name": "notification_alerte_discord_id",
+      "type": "SINGLE_LINE_TEXT",
+      "allowMultipleEntries": false,
+      "required": false,
+      "readonly": false,
+      "createOnly": false,
+      "aiOnly": false,
+      "defaultValue": null,
+      "options": {
+        "minLength": 0,
+        "maxLength": 2147483647
+      }
+    },
+    {
+      "id": "UePmz",
+      "name": "Historique connexions",
+      "type": "LINKED_RECORD",
+      "allowMultipleEntries": true,
+      "required": false,
+      "readonly": false,
+      "createOnly": false,
+      "aiOnly": false,
+      "defaultValue": null,
+      "options": {
+        "linkedTableId": "nxyDGUY3GPefjy",
+        "category": null,
+        "relationshipName": null
+      },
+      "linked": {
+        "datasourceId": "3f618fc9-8f57-4826-8566-5a846bfdf0a9",
+        "labelFieldId": "cB337",
+        "labelSearchable": false
+      }
+    }
+  ]
+}

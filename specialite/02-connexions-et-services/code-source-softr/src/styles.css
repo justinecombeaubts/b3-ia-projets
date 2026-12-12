@@ -1,0 +1,352 @@
+@import 'tailwindcss';
+
+@import 'tw-animate-css';
+
+@import 'shadcn/tailwind.css';
+
+@import '@fontsource-variable/inter';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: #fcf7ef;
+  --foreground: #2b2326;
+  --card: #fffdfc;
+  --card-foreground: #2b2326;
+  --popover: #fffdfc;
+  --popover-foreground: #2b2326;
+  --primary: #6b2038;
+  --primary-foreground: #fff8f4;
+  --secondary: #f4e4e7;
+  --secondary-foreground: #2b2326;
+  --muted: #f6ebe7;
+  --muted-foreground: #715f63;
+  --accent: #efd6dc;
+  --accent-foreground: #2b2326;
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: #ddc9c9;
+  --input: #ddc9c9;
+  --ring: #6b2038;
+  --chart-1: #6b2038;
+  --chart-2: #a84f68;
+  --chart-3: #cb8293;
+  --chart-4: #d7aab0;
+  --chart-5: #856669;
+  --radius: 0.75rem;
+  --sidebar: #f8f0e8;
+  --sidebar-foreground: #2b2326;
+  --sidebar-primary: #6b2038;
+  --sidebar-primary-foreground: #fff8f4;
+  --sidebar-accent: #efdbde;
+  --sidebar-accent-foreground: #2b2326;
+  --sidebar-border: #ddc9c9;
+  --sidebar-ring: #6b2038;
+}
+
+.dark {
+  --background: #fcf7ef;
+  --foreground: #2b2326;
+  --card: #fffdfc;
+  --card-foreground: #2b2326;
+  --popover: #fffdfc;
+  --popover-foreground: #2b2326;
+  --primary: #6b2038;
+  --primary-foreground: #fff8f4;
+  --secondary: #f4e4e7;
+  --secondary-foreground: #2b2326;
+  --muted: #f6ebe7;
+  --muted-foreground: #715f63;
+  --accent: #efd6dc;
+  --accent-foreground: #2b2326;
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: #ddc9c9;
+  --input: #ddc9c9;
+  --ring: #6b2038;
+  --chart-1: oklch(0.92 0.004 286.32);
+  --chart-2: #a84f68;
+  --chart-3: #cb8293;
+  --chart-4: #d7aab0;
+  --chart-5: #856669;
+  --sidebar: #f8f0e8;
+  --sidebar-foreground: #2b2326;
+  --sidebar-primary: #6b2038;
+  --sidebar-primary-foreground: #fff8f4;
+  --sidebar-accent: #efdbde;
+  --sidebar-accent-foreground: #2b2326;
+  --sidebar-border: #ddc9c9;
+  --sidebar-ring: #6b2038;
+}
+
+/* Palette nocturne.tech_ : prune profond, rose poudré et ivoire.
+   Les tokens ci-dessous prennent le relais uniquement en mode sombre. */
+.dark {
+  color-scheme: dark;
+  --background: #171217;
+  --foreground: #f7edf0;
+  --card: #241a22;
+  --card-foreground: #f7edf0;
+  --popover: #2a1e27;
+  --popover-foreground: #f7edf0;
+  --primary: #d58da6;
+  --primary-foreground: #24121c;
+  --secondary: #382631;
+  --secondary-foreground: #f7edf0;
+  --muted: #30232b;
+  --muted-foreground: #c3acb7;
+  --accent: #482b3b;
+  --accent-foreground: #ffeaf2;
+  --destructive: #f08a91;
+  --border: #503843;
+  --input: #58404b;
+  --ring: #d58da6;
+  --chart-1: #d58da6;
+  --chart-2: #ae6081;
+  --chart-3: #e7b3c1;
+  --chart-4: #ad8299;
+  --chart-5: #d3a59b;
+  --sidebar: #1d151d;
+  --sidebar-foreground: #f7edf0;
+  --sidebar-primary: #d58da6;
+  --sidebar-primary-foreground: #24121c;
+  --sidebar-accent: #412a38;
+  --sidebar-accent-foreground: #f7edf0;
+  --sidebar-border: #49323f;
+  --sidebar-ring: #d58da6;
+}
+
+/* Keep Recharts axis labels readable against the dark cards. */
+.dark .recharts-cartesian-axis-tick text,
+.dark .recharts-cartesian-axis-tick-value,
+.dark .recharts-polar-angle-axis-tick text {
+  fill: var(--muted-foreground) !important;
+}
+
+.dark .recharts-cartesian-grid line {
+  stroke: var(--border);
+}
+
+@theme inline {
+  --font-sans: 'Inter Variable', sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --font-heading:
+    Georgia, 'Iowan Old Style', Baskerville, 'Times New Roman', serif;
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-heading;
+  }
+  /*
+   * Tailwind v4 gives buttons the default cursor. Enabled controls get the pointer.
+   * Base UI renders checkboxes, switches and radios as spans. It marks them disabled with aria-disabled.
+   */
+  :is(
+    button,
+    [role='button'],
+    [role='checkbox'],
+    [role='radio'],
+    [role='switch'],
+    [role^='menuitem'],
+    [role='option']
+  ):not(:disabled, [aria-disabled='true']) {
+    cursor: pointer;
+  }
+  /* A label that wraps or directly follows an enabled checkbox, radio or switch toggles it on click. */
+  input:is([type='checkbox'], [type='radio']):not(:disabled) + label,
+  label:has(input:is([type='checkbox'], [type='radio']):not(:disabled)) {
+    cursor: pointer;
+  }
+}
+
+/* The upload's drop tile fills on hover and while files are dragged over it, and fades when disabled. */
+[data-kit='attachment-input']
+  > [data-slot='attachment']:has(> input[type='file']) {
+  &:is(:hover, [data-dragging]) {
+    background-color: var(--muted);
+  }
+
+  &[data-disabled] {
+    opacity: 0.5;
+  }
+}
+
+/*
+ * A computed value in a form: outlined, never filled, with a lock at the end. Only in a form's field,
+ * so a drawer still shows the value as plain text.
+ */
+[data-slot='field'] > [data-kit='read-only-value'] {
+  /* As tall as an input, so the Scale setting moves both together. */
+  min-height: var(--height-8);
+  align-items: center;
+  padding: 0.25rem 0.625rem;
+  border: 1px solid var(--input);
+  border-radius: var(--radius-lg);
+  color: var(--foreground);
+
+  & > svg {
+    display: block;
+    margin-top: 0;
+  }
+}
+
+/*
+ * In a list with an open item, the open one reads stronger than a hovered one.
+ * Outside any layer, so it wins over the item's own utilities.
+ */
+[role='list']:has([data-slot='item'][aria-current]) a[data-slot='item'] {
+  &[aria-current] {
+    background-color: var(--color-muted);
+  }
+  &:not([aria-current]):hover {
+    background-color: color-mix(in oklab, var(--color-muted) 50%, transparent);
+  }
+}
+
+@theme {
+  --height-0_5: 0.125rem;
+  --height-1: 0.25rem;
+  --height-1_5: 0.375rem;
+  --height-2: 0.5rem;
+  --height-2_5: 0.625rem;
+  --height-3: 0.75rem;
+  --height-3_5: 0.875rem;
+  --height-4: 1rem;
+  --height-4_5: 1.125rem;
+  --height-5: 1.25rem;
+  --height-5_5: 1.375rem;
+  --height-6: 1.5rem;
+  --height-6_5: 1.625rem;
+  --height-7: 1.75rem;
+  --height-7_5: 1.875rem;
+  --height-8: 2rem;
+  --height-8_5: 2.125rem;
+  --height-9: 2.25rem;
+  --height-9_5: 2.375rem;
+  --height-10: 2.5rem;
+  --height-10_5: 2.625rem;
+  --height-11: 2.75rem;
+  --height-11_5: 2.875rem;
+  --height-12: 3rem;
+  --size-2: 0.5rem;
+  --size-2_5: 0.625rem;
+  --size-3: 0.75rem;
+  --size-3_5: 0.875rem;
+  --size-4: 1rem;
+  --size-4_5: 1.125rem;
+  --size-5: 1.25rem;
+  --size-5_5: 1.375rem;
+  --size-6: 1.5rem;
+  --size-6_5: 1.625rem;
+  --size-7: 1.75rem;
+  --size-7_5: 1.875rem;
+  --size-8: 2rem;
+  --size-8_5: 2.125rem;
+  --size-9: 2.25rem;
+  --size-9_5: 2.375rem;
+  --size-10: 2.5rem;
+  --size-10_5: 2.625rem;
+  --size-11: 2.75rem;
+  --size-11_5: 2.875rem;
+  --size-12: 3rem;
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --height-0_5: 0.125rem;
+    --height-1: 0.25rem;
+    --height-1_5: 0.375rem;
+    --height-2: 0.5rem;
+    --height-2_5: 0.625rem;
+    --height-3: 0.75rem;
+    --height-3_5: 0.875rem;
+    --height-4: 1rem;
+    --height-4_5: 1.125rem;
+    --height-5: 1.25rem;
+    --height-5_5: 1.375rem;
+    --height-6: 1.5rem;
+    --height-6_5: 1.625rem;
+    --height-7: 1.75rem;
+    --height-7_5: 1.875rem;
+    --height-8: 2rem;
+    --height-8_5: 2.125rem;
+    --height-9: 2.25rem;
+    --height-9_5: 2.375rem;
+    --height-10: 2.5rem;
+    --height-10_5: 2.625rem;
+    --height-11: 2.75rem;
+    --height-11_5: 2.875rem;
+    --height-12: 3rem;
+    --size-2: 0.5rem;
+    --size-2_5: 0.625rem;
+    --size-3: 0.75rem;
+    --size-3_5: 0.875rem;
+    --size-4: 1rem;
+    --size-4_5: 1.125rem;
+    --size-5: 1.25rem;
+    --size-5_5: 1.375rem;
+    --size-6: 1.5rem;
+    --size-6_5: 1.625rem;
+    --size-7: 1.75rem;
+    --size-7_5: 1.875rem;
+    --size-8: 2rem;
+    --size-8_5: 2.125rem;
+    --size-9: 2.25rem;
+    --size-9_5: 2.375rem;
+    --size-10: 2.5rem;
+    --size-10_5: 2.625rem;
+    --size-11: 2.75rem;
+    --size-11_5: 2.875rem;
+    --size-12: 3rem;
+  }
+}

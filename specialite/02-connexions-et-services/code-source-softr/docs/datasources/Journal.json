@@ -1,0 +1,327 @@
+{
+  "id": "3f618fc9-8f57-4826-8566-5a846bfdf0a9",
+  "name": "Journal",
+  "primaryFieldId": "cB337",
+  "fields": [
+    {
+      "id": "cB337",
+      "name": "N° journal",
+      "type": "AUTONUMBER",
+      "allowMultipleEntries": false,
+      "required": false,
+      "readonly": true,
+      "createOnly": false,
+      "aiOnly": false,
+      "defaultValue": null,
+      "options": {
+        "counter": 19
+      }
+    },
+    {
+      "id": "WyK4J",
+      "name": "Demande liée",
+      "type": "LINKED_RECORD",
+      "allowMultipleEntries": false,
+      "required": false,
+      "readonly": false,
+      "createOnly": false,
+      "aiOnly": false,
+      "defaultValue": null,
+      "options": {
+        "linkedTableId": "Q9tFiJrxX0fkm5",
+        "category": null,
+        "relationshipName": null
+      },
+      "linked": {
+        "datasourceId": "58877e9e-6197-4940-81cf-d5a46f108921",
+        "labelFieldId": "uwRT3",
+        "labelSearchable": true
+      }
+    },
+    {
+      "id": "kjQiX",
+      "name": "Service",
+      "type": "SELECT",
+      "allowMultipleEntries": false,
+      "required": false,
+      "readonly": false,
+      "createOnly": false,
+      "aiOnly": false,
+      "defaultValue": null,
+      "options": {
+        "allowToAddNewChoice": true,
+        "filters": null,
+        "choices": [
+          {
+            "id": "64fa29b6-76b9-4bfe-8fd8-df9a2da95437",
+            "label": "Softr",
+            "color": "#6B2038"
+          },
+          {
+            "id": "67db41b2-0cd7-4e1d-9e10-423f56a25f14",
+            "label": "Gmail",
+            "color": "#A64D62"
+          },
+          {
+            "id": "d0c54a8e-c07a-49ae-8191-2f4f90406cc2",
+            "label": "Discord",
+            "color": "#7B74BD"
+          },
+          {
+            "id": "e6741257-321a-468f-a145-eb0627a67265",
+            "label": "Google Calendar",
+            "color": "#538A7F"
+          }
+        ]
+      }
+    },
+    {
+      "id": "3acdD",
+      "name": "Événement",
+      "type": "SELECT",
+      "allowMultipleEntries": false,
+      "required": false,
+      "readonly": false,
+      "createOnly": false,
+      "aiOnly": false,
+      "defaultValue": null,
+      "options": {
+        "allowToAddNewChoice": true,
+        "filters": null,
+        "choices": [
+          {
+            "id": "d3093fae-257f-4410-92a0-73fd37153d9e",
+            "label": "Création demande",
+            "color": "#386af5"
+          },
+          {
+            "id": "7773b750-23eb-437a-989a-e5708e676554",
+            "label": "Confirmation email",
+            "color": "#8e4ec6"
+          },
+          {
+            "id": "f254264e-8d11-49a9-a89f-dc54893aed10",
+            "label": "Notification Discord",
+            "color": "#cf3897"
+          },
+          {
+            "id": "7687b33d-cac1-47b1-8c2d-3b1e0f6233fd",
+            "label": "Validation / refus",
+            "color": "#f53878"
+          },
+          {
+            "id": "910f4837-75f7-40de-b171-ce0398f11067",
+            "label": "Proposition délai",
+            "color": "#d92626"
+          },
+          {
+            "id": "2a3f7252-bf14-45b0-84af-6132fad1b43b",
+            "label": "Création événement agenda",
+            "color": "#ef5f00"
+          },
+          {
+            "id": "5c0db098-7af6-4674-9063-4753728b89e8",
+            "label": "Alerte d'erreur",
+            "color": "#fcac00"
+          },
+          {
+            "id": "27cb8d01-fc25-4899-9cf4-a93c11ec3ede",
+            "label": "Relance devis",
+            "color": "#ffe629"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ofxUI",
+      "name": "Résultat",
+      "type": "SELECT",
+      "allowMultipleEntries": false,
+      "required": false,
+      "readonly": false,
+      "createOnly": false,
+      "aiOnly": false,
+      "defaultValue": null,
+      "options": {
+        "allowToAddNewChoice": true,
+        "filters": null,
+        "choices": [
+          {
+            "id": "c187ccc3-1bf0-4656-ad93-47c69309892c",
+            "label": "En attente",
+            "color": "#D9B9C2"
+          },
+          {
+            "id": "643390cd-8222-4018-9400-566b4ea931f7",
+            "label": "Réussi",
+            "color": "#5F977B"
+          },
+          {
+            "id": "a434b114-2d5b-4b34-a1c9-536171429f02",
+            "label": "Erreur",
+            "color": "#C05C68"
+          }
+        ]
+      }
+    },
+    {
+      "id": "QmzPu",
+      "name": "Horodatage",
+      "type": "DATETIME",
+      "allowMultipleEntries": false,
+      "required": false,
+      "readonly": false,
+      "createOnly": false,
+      "aiOnly": false,
+      "defaultValue": null,
+      "options": {
+        "precision": "DATETIME",
+        "useRelativeDatetimeFormat": false,
+        "timezoneType": "FIXED",
+        "timezone": "DEFAULT",
+        "format": null
+      }
+    },
+    {
+      "id": "oPThk",
+      "name": "Nombre de tentatives",
+      "type": "NUMBER",
+      "allowMultipleEntries": false,
+      "required": false,
+      "readonly": false,
+      "createOnly": false,
+      "aiOnly": false,
+      "defaultValue": null,
+      "options": {
+        "precision": 0,
+        "min": 0,
+        "max": 2147483647,
+        "showThousandSeparator": true,
+        "thousandSeparatorLocale": "en-US",
+        "largeNumberAbbreviation": "NONE",
+        "prefix": null,
+        "suffix": null
+      }
+    },
+    {
+      "id": "pJu8B",
+      "name": "Code erreur",
+      "type": "SINGLE_LINE_TEXT",
+      "allowMultipleEntries": false,
+      "required": false,
+      "readonly": false,
+      "createOnly": false,
+      "aiOnly": false,
+      "defaultValue": null,
+      "options": {
+        "minLength": 0,
+        "maxLength": 2147483647
+      }
+    },
+    {
+      "id": "QH6Vr",
+      "name": "Détail technique (sans données client)",
+      "type": "LONG_TEXT",
+      "allowMultipleEntries": false,
+      "required": false,
+      "readonly": false,
+      "createOnly": false,
+      "aiOnly": false,
+      "defaultValue": null,
+      "options": {
+        "type": "TEXT"
+      }
+    },
+    {
+      "id": "f1Dut",
+      "name": "Référence externe",
+      "type": "SINGLE_LINE_TEXT",
+      "allowMultipleEntries": false,
+      "required": false,
+      "readonly": false,
+      "createOnly": false,
+      "aiOnly": false,
+      "defaultValue": null,
+      "options": {
+        "minLength": 0,
+        "maxLength": 2147483647
+      }
+    },
+    {
+      "id": "2rNA1",
+      "name": "Environnement",
+      "type": "SELECT",
+      "allowMultipleEntries": false,
+      "required": false,
+      "readonly": false,
+      "createOnly": false,
+      "aiOnly": false,
+      "defaultValue": null,
+      "options": {
+        "allowToAddNewChoice": true,
+        "filters": null,
+        "choices": [
+          {
+            "id": "ae78fc5c-d017-47a9-aad9-04481d5261e3",
+            "label": "Test",
+            "color": "#386af5"
+          },
+          {
+            "id": "993c8ffb-33ba-491a-897a-cacc64c3c262",
+            "label": "Production",
+            "color": "#8e4ec6"
+          }
+        ]
+      }
+    },
+    {
+      "id": "xOJcj",
+      "name": "Clé d'idempotence",
+      "type": "SINGLE_LINE_TEXT",
+      "allowMultipleEntries": false,
+      "required": false,
+      "readonly": false,
+      "createOnly": false,
+      "aiOnly": false,
+      "defaultValue": null,
+      "options": {
+        "minLength": 0,
+        "maxLength": 2147483647
+      }
+    },
+    {
+      "id": "pQZ8T",
+      "name": "Created",
+      "type": "CREATED_AT",
+      "allowMultipleEntries": false,
+      "required": false,
+      "readonly": true,
+      "createOnly": false,
+      "aiOnly": false,
+      "defaultValue": null,
+      "options": {
+        "precision": "DATETIME",
+        "useRelativeDatetimeFormat": false,
+        "timezoneType": "FIXED",
+        "timezone": "DEFAULT"
+      }
+    },
+    {
+      "id": "MGOtQ",
+      "name": "Last Modified",
+      "type": "UPDATED_AT",
+      "allowMultipleEntries": false,
+      "required": false,
+      "readonly": true,
+      "createOnly": false,
+      "aiOnly": false,
+      "defaultValue": null,
+      "options": {
+        "precision": "DATETIME",
+        "useRelativeDatetimeFormat": false,
+        "timezoneType": "FIXED",
+        "timezone": "DEFAULT"
+      }
+    }
+  ]
+}

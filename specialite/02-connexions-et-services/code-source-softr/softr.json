@@ -1,0 +1,23 @@
+{
+  "$schema": "./node_modules/@softr/sdk/schema/softr.schema.json",
+  "auth": {
+    "routes": {
+      "login": { "path": "/login", "redirectParam": "redirect" },
+      "resetPassword": { "path": "/reset-password", "tokenParam": "token" },
+      "acceptInvitation": {
+        "path": "/accept-invitation",
+        "tokenParam": "token"
+      },
+      "magicLink": {
+        "path": "/magic-authentication",
+        "tokenParam": "magic-token"
+      },
+      "sso": { "path": "/sso-authentication" }
+    },
+    "guard": {
+      "unauthenticated": "/login",
+      "alreadyAuthenticated": "/dashboard",
+      "forbidden": { "strategy": "redirect", "to": "/acces-refuse" }
+    }
+  }
+}
