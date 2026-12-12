@@ -11,7 +11,7 @@ Format conseillé : PNG, nommé `NN-ce-que-ça-montre.png`. Avant d'ajouter une 
 - [x] Les tables Demandes (e-mails floutés), Journal et Messages
 - [x] Les workflows Softr (6 captures)
 - [x] Les notifications Discord (nouvelle demande, nouveau message client)
-- [ ] Une alerte reçue sur le salon Discord #alerte (panne Gmail captée)
+- [x] Une alerte reçue sur le salon Discord #alerte (panne Gmail captée)
 - [ ] L'accusé de réception reçu dans Gmail (adresse masquée)
 
 ## 07-fc-valdore
