@@ -1,0 +1,163 @@
+{
+  "name": "FC_Valdore_Justine_Erreurs",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "bdf58bca-a6e2-4e30-bc55-4f5d209fa6d8",
+      "name": "Quand le workflow de moderation plante",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1",
+              "name": "workflow",
+              "value": "={{ $json.workflow?.name ?? \"workflow inconnu\" }}",
+              "type": "string"
+            },
+            {
+              "id": "a2",
+              "name": "noeud",
+              "value": "={{ $json.execution?.lastNodeExecuted ?? \"inconnu\" }}",
+              "type": "string"
+            },
+            {
+              "id": "a3",
+              "name": "message",
+              "value": "={{ String($json.execution?.error?.message ?? $json.trigger?.error?.message ?? \"erreur sans message\").slice(0, 300) }}",
+              "type": "string"
+            },
+            {
+              "id": "a4",
+              "name": "lien_execution",
+              "value": "={{ $json.execution?.url ?? \"\" }}",
+              "type": "string"
+            },
+            {
+              "id": "a5",
+              "name": "heure",
+              "value": "={{ $now.setZone(\"Europe/Paris\").toFormat(\"dd/MM/yyyy HH:mm\") }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "9811a5ee-d254-4b7a-96ae-5e8421b5402e",
+      "name": "Preparer l alerte",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        224,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "webhook",
+        "content": "=🚨 **Le workflow de modération est en panne** ({{ $json.heure }})\nWorkflow : {{ $json.workflow }}\nÉtape en échec : {{ $json.noeud }}\nErreur : {{ $json.message }}\nDétail : {{ $json.lien_execution }}\nPendant la panne, les commentaires ne sont plus triés : vérifier la page à la main.",
+        "options": {}
+      },
+      "id": "48d0730f-ae00-4417-8f61-7eb18f1450cd",
+      "name": "Alerter Lea sur #erreurs",
+      "type": "n8n-nodes-base.discord",
+      "typeVersion": 2,
+      "position": [
+        448,
+        0
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "sendTo": "lea.communaute@fcvaldore.example",
+        "subject": "=[FC Valdoré] Workflow de modération en panne : {{ $('Preparer l alerte').item.json.noeud }}",
+        "emailType": "text",
+        "message": "=Discord est injoignable, alerte envoyée par e-mail.\n\nWorkflow : {{ $('Preparer l alerte').item.json.workflow }}\nÉtape en échec : {{ $('Preparer l alerte').item.json.noeud }}\nErreur : {{ $('Preparer l alerte').item.json.message }}\nHeure : {{ $('Preparer l alerte').item.json.heure }}\nDétail : {{ $('Preparer l alerte').item.json.lien_execution }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "86256167-bf5d-4c11-bc6e-5cbf96c4d5a3",
+      "name": "E-mail de secours",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        672,
+        16
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "content": "## Error Workflow · FC Valdoré\nSe déclenche quand FC_Valdore_Justine plante (ex. Google Sheet inaccessible, test 17).\nAlerte Léa (+ alternant) sur #erreurs. Si Discord ne répond pas après 3 essais : e-mail de secours.\nNe se déclenche qu’en exécution automatique (pas en test manuel).",
+        "height": 256,
+        "width": 832,
+        "color": 2
+      },
+      "id": "78b0fbc2-2fa5-4dc9-961e-19c59e8bc84c",
+      "name": "Sticky Note cca05a75",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -32,
+        -128
+      ]
+    }
+  ],
+  "connections": {
+    "Quand le workflow de moderation plante": {
+      "main": [
+        [
+          {
+            "node": "Preparer l alerte",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preparer l alerte": {
+      "main": [
+        [
+          {
+            "node": "Alerter Lea sur #erreurs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Alerter Lea sur #erreurs": {
+      "main": [
+        [],
+        [
+          {
+            "node": "E-mail de secours",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "nodeGroups": [],
+  "tags": []
+}

@@ -1,0 +1,3 @@
+# Service client Verdane (séance du 06/11/2026)
+
+Workflow n8n en 11 étapes pour le service client de la marque fictive Verdane : réception des demandes, tri, réponse et suivi dans un tableur. Export sans credentials.

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S'inscrire à une réunion d'information · Activ'Action</title>
+<meta name="description" content="Inscrivez-vous gratuitement à une réunion d'information Activ'Action pour découvrir les ateliers collectifs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600;800&family=Source+Serif+4:ital@1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#E9875B">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+</head>
+<body>
+<div class="demo-tag">Maquette DC Playoffs · Pôle Tech 4 · textes et photos à valider avec Activ'Action</div>
+<header>
+  <div class="logo"><i>A</i>Activ'Action</div>
+  <nav class="topnav"><a href="index.html">Accueil</a><a href="ateliers.html">Ateliers</a><a href="co-explo.html">Co-Explo</a><a href="prescripteurs.html">Vous orientez quelqu'un ?</a><a href="inscription.html" class="on">S'inscrire</a></nav>
+  <a class="cta-h" href="inscription.html">S'inscrire</a>
+</header>
+<div class="wrap">
+
+<section class="page-h">
+  <p class="kicker">Inscription</p>
+  <h1>Réserver ma place à une réunion d'information</h1>
+  <p style="color:var(--mut)">Gratuit et sans engagement. On vous recontacte avec la prochaine date près de chez vous ou en ligne.</p>
+</section>
+<div class="cols2">
+<form id="f" onsubmit="event.preventDefault();this.querySelector('button').textContent='Merci, on vous recontacte très vite.'">
+  <label for="prenom">Prénom</label><input id="prenom" autocomplete="given-name">
+  <label for="mail">E-mail</label><input id="mail" type="email" autocomplete="email">
+  <label for="ville">Ville</label>
+  <select id="ville"><option>Paris</option><option>Bordeaux</option><option>Rennes</option><option>Strasbourg</option><option>En ligne</option></select>
+  <label for="interet">Je suis intéressé·e par</label>
+  <select id="interet"><option value="atelier">Un premier atelier</option><option value="co-explo">Le programme Co-Explo</option></select>
+  <div class="new">
+    <label for="source">Comment nous avez-vous connus ?</label>
+    <select id="source"><option>Une IA (ChatGPT, Gemini…)</option><option>Google</option><option value="prescripteur">France Travail, mission locale ou un conseiller</option><option>Bouche-à-oreille</option><option>Réseaux sociaux</option><option>Autre</option></select>
+    <small>Nouveau champ : envoyé dans Airtable pour savoir d'où viennent les inscrits</small>
+  </div>
+  <div class="new">
+    <label class="consent"><input type="checkbox" id="rappels"> J'accepte de recevoir 2 rappels par e-mail (la prochaine réunion près de chez moi, puis un témoignage). Désinscription en un clic.</label>
+    <small>Nouveau : consentement pour les relances automatiques J+3 et J+10 (RGPD)</small>
+  </div>
+  <button class="btn" type="submit">Réserver ma place</button>
+</form>
+<div>
+  <h2 style="margin-top:0">Et ensuite ?</h2>
+  <ol class="steps" style="display:block">
+    <li><b>On vous écrit</b><br><small>avec la prochaine réunion d'information.</small></li>
+    <li><b>Vous découvrez l'association</b><br><small>et vous posez toutes vos questions.</small></li>
+    <li><b>Vous choisissez un premier atelier</b><br><small>si vous le souhaitez.</small></li>
+  </ol>
+</div>
+</div>
+<script>
+const q=new URLSearchParams(location.search);
+if(q.get('programme')==='co-explo')document.getElementById('interet').value='co-explo';
+if(q.get('source')==='prescripteur')document.getElementById('source').value='prescripteur';
+</script>
+
+  <p class="help">Si vous traversez un moment très difficile, le <b>3114</b> répond gratuitement, 24h/24 (numéro national de prévention du suicide).</p>
+  <p class="foot">Activ'Action, association · ateliers collectifs gratuits</p>
+</div>
+<div id="install" hidden>
+  <img src="icons/icon-192.png" alt="">
+  <div id="install-txt">Garder Activ'Action sur votre appareil</div>
+  <button id="install-btn">Installer</button>
+  <button class="x" onclick="this.parentElement.hidden=true" aria-label="Fermer">×</button>
+</div>
+<nav class="tabs"><a href="index.html"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></svg>Accueil</a><a href="ateliers.html"><svg viewBox="0 0 24 24"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M2 20c0-3 3-5 6-5s6 2 6 5M10 20c0-3 3-5 6-5s6 2 6 5"/></svg>Ateliers</a><a href="co-explo.html"><svg viewBox="0 0 24 24"><path d="M12 3l3 6 6 1-4.5 4 1 6-5.5-3-5.5 3 1-6L3 10l6-1z"/></svg>Co-Explo</a><a href="prescripteurs.html"><svg viewBox="0 0 24 24"><path d="M4 7h16v12H4zM9 7V5h6v2"/></svg>Pros</a><a href="inscription.html" class="on"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 9h8M8 13h8M8 17h5"/></svg>S'inscrire</a></nav>
+<script src="app.js"></script>
+</body>
+</html>

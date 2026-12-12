@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide des démarches · Pompes funèbres Delmas</title>
+<style>
+  :root { --ink:#2B2D33; --soft:#6B6F78; --line:#E4E1DC; --bg:#F7F5F1; --card:#FFFFFF; --accent:#4A5568; --accent-soft:#EDEFF3; --urgent:#8C3B3B; --done:#4F6F5B; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family: Georgia, "Times New Roman", serif; color:var(--ink); background:var(--bg); line-height:1.55; }
+  header { padding:26px 16px 6px; text-align:center; }
+  header h1 { font-weight:normal; font-size:1.5rem; margin:0; }
+  header p { color:var(--soft); margin:4px 0 0; font-size:.92rem; }
+  main { max-width:640px; margin:0 auto; padding:16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:28px 24px; }
+  .ui { font-family: system-ui, -apple-system, sans-serif; }
+  .progress { height:6px; background:var(--accent-soft); border-radius:3px; overflow:hidden; margin:0 0 8px; }
+  .progress > div { height:100%; background:var(--accent); width:0; transition:width .4s ease; }
+  .step-label { font-size:.82rem; color:var(--soft); margin:0 0 18px; }
+  h2 { font-family: Georgia, serif; font-weight:normal; font-size:1.35rem; margin:0 0 8px; line-height:1.35; }
+  .help { color:var(--soft); margin:0 0 22px; }
+  .choices { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .choice { font-size:1.05rem; padding:16px; border-radius:10px; border:1.5px solid var(--line); background:#fff; cursor:pointer; transition:all .15s; }
+  .choice:hover, .choice:focus-visible { border-color:var(--accent); background:var(--accent-soft); outline:none; }
+  input[type=text], input[type=date] { width:100%; padding:13px 12px; border:1.5px solid var(--line); border-radius:10px; font-size:1.05rem; margin-bottom:14px; }
+  label.f { display:block; font-size:.9rem; margin:0 0 6px; }
+  .btn { font-size:1rem; padding:13px 22px; border-radius:10px; border:none; background:var(--accent); color:#fff; cursor:pointer; }
+  .btn.ghost { background:transparent; color:var(--accent); border:1.5px solid var(--line); }
+  .row { display:flex; gap:10px; justify-content:space-between; align-items:center; margin-top:22px; flex-wrap:wrap; }
+  .back { background:none; border:none; color:var(--soft); cursor:pointer; font-size:.92rem; padding:6px 0; }
+  .when { display:inline-block; font-size:.85rem; padding:4px 10px; border-radius:20px; background:var(--accent-soft); color:var(--accent); margin-bottom:12px; }
+  .when.urgent { background:#F5E9E9; color:var(--urgent); font-weight:600; }
+  .where { color:var(--soft); margin:-2px 0 18px; }
+  ol.recap { list-style:none; padding:0; margin:18px 0 0; }
+  ol.recap li { display:flex; gap:12px; align-items:flex-start; padding:10px 0; border-bottom:1px solid var(--line); cursor:pointer; }
+  ol.recap li:last-child { border-bottom:none; }
+  .dot { flex:0 0 24px; height:24px; border-radius:50%; border:1.5px solid var(--line); display:flex; align-items:center; justify-content:center; font-size:.8rem; color:#fff; margin-top:2px; }
+  li.done .dot { background:var(--done); border-color:var(--done); }
+  li.done .t { color:var(--soft); text-decoration:line-through; }
+  .t small { display:block; color:var(--soft); font-size:.82rem; }
+  .fade { animation:fade .35s ease; }
+  @keyframes fade { from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:none} }
+  .note { font-size:.8rem; color:var(--soft); text-align:center; margin-top:16px; }
+  #print-doc { display:none; }
+  @media (max-width:480px){ .choices{ grid-template-columns:1fr; } .card{ padding:22px 18px; } }
+  @media print {
+    body { background:#fff; } header, #app, .note { display:none !important; }
+    #print-doc { display:block !important; }
+    #print-doc li { margin-bottom:10px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Guide des démarches</h1>
+  <p>Pompes funèbres Delmas · nous vous accompagnons pas à pas</p>
+</header>
+<main>
+  <div class="card ui" id="app"></div>
+  <p class="note ui">Les démarches viennent uniquement de règles validées par l'agence. Aucune IA ne rédige le contenu, et rien n'est enregistré.</p>
+  <div id="print-doc"></div>
+</main>
+
+<script>
+// Règles fournies dans le dossier. delai en jours, pour le tri et les dates limites.
+const DEMARCHES = [
+  { id:'acte',      quoi:"Déclarer le décès et obtenir l'acte de décès",            ou:'À la mairie du lieu du décès', delai:1,   libelle:'Sous 24 h',        si:() => true },
+  { id:'employeur', quoi:"Prévenir l'employeur",                                   ou:'Auprès de son employeur',      delai:2,   libelle:'Sous 48 h',        si:s => s.salarie },
+  { id:'banques',   quoi:"Informer les banques",                                   ou:'Auprès de chaque banque',      delai:7,   libelle:'Dès que possible', si:() => true, asap:true },
+  { id:'retraite',  quoi:"Informer la caisse de retraite",                         ou:'Auprès de sa ou ses caisses de retraite', delai:30, libelle:'Sous 30 jours', si:s => s.retraite },
+  { id:'mutuelle',  quoi:"Informer la mutuelle",                                   ou:'Auprès de sa mutuelle',        delai:30,  libelle:'Sous 30 jours',    si:() => true },
+  { id:'cartegrise',quoi:"Faire le changement de carte grise du véhicule",         ou:"Sur le site de l'ANTS",        delai:90,  libelle:'Sous 3 mois',      si:s => s.vehicule },
+  { id:'notaire',   quoi:"Prendre rendez-vous chez le notaire pour la succession", ou:'Chez un notaire',              delai:180, libelle:'Sous 6 mois',      si:s => s.proprietaire },
+];
+
+// Questions posées une par une, personnalisées avec le prénom saisi.
+const QUESTIONS = [
+  { k:'marie',        q:n => `${n} était-il ou elle marié(e) ou pacsé(e) ?` },
+  { k:'enfants',      q:n => `${n} avait-il ou elle des enfants ?` },
+  { k:'activite',     q:n => `Au moment du décès, ${n} était…`, options:[['retraite','Retraité(e)'],['salarie','Salarié(e)'],['autre','Autre situation']] },
+  { k:'proprietaire', q:n => `${n} était-il ou elle propriétaire d'un logement ?` },
+  { k:'vehicule',     q:n => `${n} avait-il ou elle un véhicule à son nom ?` },
+];
+
+const app = document.getElementById('app');
+const fmt = d => d.toLocaleDateString('fr-FR', { day:'numeric', month:'long', year:'numeric' });
+const esc = t => { const d = document.createElement('div'); d.textContent = t; return d.innerHTML; };
+const total = QUESTIONS.length + 1;
+let S, ecran, faites, liste = [], idx;
+
+function reset() { S = { prenom:'', nom:'', date:'', famille:'' }; ecran = 'accueil'; faites = new Set(); idx = 0; render(); }
+const nomAff = () => esc(S.prenom || 'La personne');
+const barre = (pos, label) => `<div class="progress"><div style="width:${Math.round(pos*100)}%"></div></div><p class="step-label">${label}</p>`;
+
+function calculer() {
+  const base = S.date ? new Date(S.date + 'T12:00:00') : null;
+  liste = DEMARCHES.filter(d => d.si(S)).sort((a,b) => a.delai - b.delai).map(d => {
+    let limite = null;
+    if (base && !d.asap) { limite = new Date(base); limite.setDate(limite.getDate() + d.delai); }
+    return { ...d, limite };
+  });
+}
+const quand = d => d.libelle + (d.limite ? ' · avant le ' + fmt(d.limite) : '');
+
+function render() {
+  let h = '';
+  if (ecran === 'accueil') {
+    h = barre(0, `Étape 1 sur ${total}`) + `
+      <h2>Commençons par quelques informations</h2>
+      <p class="help">Prenez le temps qu'il vous faut. Vous pourrez revenir en arrière à tout moment.</p>
+      <label class="f" for="defunt">Prénom et nom de la personne décédée</label>
+      <input type="text" id="defunt" value="${esc((S.prenom + ' ' + S.nom).trim())}" placeholder="ex. Marcel Dubois">
+      <label class="f" for="date">Date du décès</label>
+      <input type="date" id="date" value="${S.date}">
+      <label class="f" for="famille">Votre prénom et nom</label>
+      <input type="text" id="famille" value="${esc(S.famille)}" placeholder="ex. Jeanne Dubois">
+      <div class="row"><button class="btn ghost" id="demo">Remplir avec l'exemple</button><button class="btn" id="next">Continuer</button></div>`;
+  }
+  else if (ecran === 'question') {
+    const Q = QUESTIONS[idx], opts = Q.options || [['oui','Oui'],['non','Non']];
+    h = barre((idx+1)/total, `Étape ${idx+2} sur ${total}`) + `
+      <h2>${Q.q(nomAff())}</h2>
+      <p class="help">Cela nous permet de ne vous montrer que les démarches qui vous concernent.</p>
+      <div class="choices">${opts.map(([v,l]) => `<button class="choice" data-v="${v}">${l}</button>`).join('')}</div>
+      <div class="row"><button class="back" id="prev">← Revenir</button></div>`;
+  }
+  else if (ecran === 'recap') {
+    const n = liste.length, f = faites.size;
+    h = barre(f/n, f === n ? 'Toutes les démarches sont faites' : `${f} démarche${f>1?'s':''} faite${f>1?'s':''} sur ${n}`) + `
+      <h2>${S.famille ? esc(S.famille.split(' ')[0]) + ', voici' : 'Voici'} les ${n} démarches à faire</h2>
+      <p class="help">Elles sont classées par ordre d'urgence. Nous allons les voir une par une, à votre rythme.</p>
+      <ol class="recap">${liste.map((d,i) => `
+        <li class="${faites.has(d.id)?'done':''}" data-i="${i}"><span class="dot">${faites.has(d.id)?'✓':''}</span>
+          <span class="t">${d.quoi}<small>${quand(d)}</small></span></li>`).join('')}</ol>
+      <div class="row"><button class="back" id="prev">← Modifier la situation</button>
+        <span><button class="btn ghost" id="print">Imprimer</button> <button class="btn" id="go">${f===n?'Revoir':'Commencer'}</button></span></div>`;
+  }
+  else if (ecran === 'demarche') {
+    const d = liste[idx], urgent = d.delai <= 2;
+    h = barre(faites.size/liste.length, `Démarche ${idx+1} sur ${liste.length}`) + `
+      <span class="when ${urgent?'urgent':''}">${quand(d)}</span>
+      <h2>${d.quoi}</h2>
+      <p class="where">${d.ou}</p>
+      <p class="help">${urgent ? "C'est la démarche la plus urgente. Votre conseiller peut vous aider si besoin." : "Pas d'urgence immédiate : vous avez le temps de vous en occuper sereinement."}</p>
+      <div class="row"><button class="back" id="prev">← Toutes les démarches</button>
+        <span><button class="btn ghost" id="skip">Plus tard</button> <button class="btn" id="done">C'est fait</button></span></div>`;
+  }
+  else if (ecran === 'fin') {
+    h = barre(1, 'Toutes les démarches sont faites') + `
+      <h2>Vous avez terminé toutes les démarches.</h2>
+      <p class="help">Si une question vous revient, même dans plusieurs semaines, votre conseiller reste à votre écoute.</p>
+      <div class="row"><button class="back" id="prev">← Revoir la liste</button><button class="btn ghost" id="restart">Nouveau dossier</button></div>`;
+  }
+  app.innerHTML = `<div class="fade">${h}</div>`;
+  bind();
+}
+
+function bind() {
+  const on = (id, fn) => { const el = document.getElementById(id); if (el) el.onclick = fn; };
+  if (ecran === 'accueil') {
+    const save = () => { const full = document.getElementById('defunt').value.trim().split(/\s+/);
+      S.prenom = full.shift() || ''; S.nom = full.join(' ');
+      S.date = document.getElementById('date').value; S.famille = document.getElementById('famille').value.trim(); };
+    on('next', () => { save(); ecran = 'question'; idx = 0; render(); });
+    on('demo', () => { S.prenom = 'Marcel'; S.nom = 'Dubois'; S.date = '2026-11-24'; S.famille = 'Jeanne Dubois'; render(); });
+  }
+  if (ecran === 'question') {
+    app.querySelectorAll('.choice').forEach(b => b.onclick = () => {
+      const Q = QUESTIONS[idx], v = b.dataset.v;
+      if (Q.k === 'activite') { S.retraite = v === 'retraite'; S.salarie = v === 'salarie'; }
+      else S[Q.k] = v === 'oui';
+      if (idx < QUESTIONS.length - 1) idx++; else { calculer(); faites.clear(); ecran = 'recap'; }
+      render();
+    });
+    on('prev', () => { if (idx > 0) idx--; else ecran = 'accueil'; render(); });
+  }
+  if (ecran === 'recap') {
+    on('prev', () => { ecran = 'question'; idx = 0; render(); });
+    on('print', imprimer);
+    on('go', () => { const i = liste.findIndex(d => !faites.has(d.id)); idx = i < 0 ? 0 : i; ecran = 'demarche'; render(); });
+    app.querySelectorAll('ol.recap li').forEach(li => li.onclick = () => { idx = +li.dataset.i; ecran = 'demarche'; render(); });
+  }
+  if (ecran === 'demarche') {
+    const suivante = () => {
+      const after = liste.findIndex((d,j) => j > idx && !faites.has(d.id));
+      const j = after >= 0 ? after : liste.findIndex(d => !faites.has(d.id));
+      if (j < 0) ecran = 'fin'; else idx = j;
+      render();
+    };
+    on('done', () => { faites.add(liste[idx].id); suivante(); });
+    on('skip', suivante);
+    on('prev', () => { ecran = 'recap'; render(); });
+  }
+  if (ecran === 'fin') { on('prev', () => { ecran = 'recap'; render(); }); on('restart', reset); }
+}
+
+function imprimer() {
+  document.getElementById('print-doc').innerHTML = `
+    <h2>Les démarches après le décès de ${esc((S.prenom + ' ' + S.nom).trim() || 'votre proche')}</h2>
+    <p>${S.famille ? esc(S.famille) + ', voici' : 'Voici'}, dans l'ordre, les démarches qui vous concernent. Prenez-les une par une, à votre rythme. Nous restons à vos côtés.</p>
+    <ol>${liste.map(d => `<li><b>${d.quoi}</b> · ${quand(d)}. ${d.ou}.</li>`).join('')}</ol>
+    <p><i>Document remis par votre conseiller · Pompes funèbres Delmas.</i></p>`;
+  window.print();
+}
+
+reset();
+</script>
+</body>
+</html>

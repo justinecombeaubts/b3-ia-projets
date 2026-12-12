@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "name": "PASS-IA · Vos compétences, vos offres",
+  "short_name": "PASS-IA",
+  "description": "Vos compétences prouvées par votre CV, les métiers et les offres qui vous correspondent. L'IA lit, elle ne décide jamais.",
+  "lang": "fr",
+  "start_url": "index.html",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#D4111B",
+  "background_color": "#FFFFFF",
+  "icons": [
+    { "src": "img/icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "img/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "img/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [{ "name": "Espace entreprise", "url": "entreprise.html", "icons": [{ "src": "img/icone-192.png", "sizes": "192x192" }] }]
+}

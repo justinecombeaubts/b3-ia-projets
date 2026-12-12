@@ -1,0 +1,168 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Relances automatiques des inscrits Activ'Action · DC Playoffs J1 · Pôle Tech 4
+#
+# Chaque matin, ce workflow :
+#   1. lit les inscrits dans Airtable ;
+#   2. garde ceux qui ont coché « J'accepte de recevoir 2 rappels » et qui ne
+#      sont encore venus à aucune réunion ;
+#   3. envoie le rappel J+3 (prochaine réunion d'info), puis le rappel J+10
+#      (un témoignage) via Brevo (gratuit jusqu'à 300 e-mails par jour) ;
+#   4. coche la relance envoyée dans Airtable pour ne jamais l'envoyer deux fois.
+#
+# HYPOTHÈSE à valider avec Activ'Action : les inscriptions arrivent dans une
+# table Airtable (ils utilisent déjà Airtable pour leurs statistiques). Les noms
+# des colonnes sont réglables plus bas, sans toucher au code.
+#
+# À configurer une seule fois (Settings > Secrets and variables > Actions) :
+#   Secrets   : AIRTABLE_TOKEN (jeton Airtable, droits lecture + écriture sur la base)
+#               BREVO_API_KEY  (clé API Brevo)
+#   Variables : AIRTABLE_BASE_ID (appXXXX), AIRTABLE_TABLE (ex. « Inscrits »)
+#               EXPEDITEUR_EMAIL (adresse validée dans Brevo)
+#               LIEN_AGENDA (page des prochaines réunions d'info)
+#               TEMOIGNAGE (optionnel : un témoignage validé par la personne)
+# ─────────────────────────────────────────────────────────────────────────────
+name: Relances inscrits
+
+on:
+  schedule:
+    - cron: "0 7 * * *"        # tous les jours à 7h UTC (8h à Paris en hiver)
+  workflow_dispatch:
+    inputs:
+      test:
+        description: "Mode test : affiche qui serait relancé, sans rien envoyer"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  relancer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      AIRTABLE_TOKEN: ${{ secrets.AIRTABLE_TOKEN }}
+      BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+      AIRTABLE_BASE_ID: ${{ vars.AIRTABLE_BASE_ID }}
+      AIRTABLE_TABLE: ${{ vars.AIRTABLE_TABLE || 'Inscrits' }}
+      EXPEDITEUR_EMAIL: ${{ vars.EXPEDITEUR_EMAIL }}
+      LIEN_AGENDA: ${{ vars.LIEN_AGENDA || 'https://www.activaction.org/' }}
+      TEMOIGNAGE: ${{ vars.TEMOIGNAGE }}
+      # Lancement à la main : mode test par défaut. Lancement planifié : envoi réel.
+      MODE_TEST: ${{ github.event_name == 'workflow_dispatch' && inputs.test || 'false' }}
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Envoyer les relances du jour
+        shell: bash
+        run: |
+          cat > relances.mjs <<'EOF'
+          // ── Noms des colonnes Airtable (à adapter à leur base) ──────────────
+          const COL = {
+            email: "E-mail",
+            prenom: "Prénom",
+            ville: "Ville",
+            date: "Date d'inscription",
+            consentement: "Consentement rappels", // case à cocher
+            venu: "A participé",                  // case à cocher
+            j3: "Relance J+3 envoyée",            // case à cocher
+            j10: "Relance J+10 envoyée",          // case à cocher
+          };
+
+          // ── Textes des e-mails (modifiables par la personne à 0,5 jour) ─────
+          const MESSAGES = {
+            j3: (p) => ({
+              sujet: "La prochaine réunion d'info près de chez vous",
+              texte: `Bonjour ${p.prenom || ""},
+
+          Vous vous êtes inscrit·e chez Activ'Action il y a quelques jours, merci !
+          La première étape, c'est une réunion d'information : gratuite, sans engagement,
+          ${p.ville ? `à ${p.ville} ou ` : ""}en ligne.
+
+          Voir les prochaines dates : ${process.env.LIEN_AGENDA}
+
+          À très vite,
+          L'équipe Activ'Action`,
+            }),
+            j10: (p) => ({
+              sujet: "Ils sont passés par là avant vous",
+              texte: `Bonjour ${p.prenom || ""},
+
+          Reprendre confiance, ça ne se fait pas seul·e. ${process.env.TEMOIGNAGE ? `\n\n« ${process.env.TEMOIGNAGE} »\n` : ""}
+          Les ateliers se font en petit groupe, avec des personnes qui vivent la même chose que vous.
+          La porte d'entrée reste la réunion d'information : ${process.env.LIEN_AGENDA}
+
+          L'équipe Activ'Action`,
+            }),
+          };
+
+          const PIED = "\n\n—\nVous recevez ce message car vous avez accepté 2 rappels lors de votre inscription. "
+            + "Pour ne plus rien recevoir, répondez simplement « STOP » à cet e-mail.";
+
+          const test = process.env.MODE_TEST === "true";
+          const manque = ["AIRTABLE_TOKEN", "AIRTABLE_BASE_ID"].concat(test ? [] : ["BREVO_API_KEY", "EXPEDITEUR_EMAIL"])
+            .filter((k) => !process.env[k]);
+          if (manque.length) { console.log("Configuration incomplète, rien n'est fait. Manque :", manque.join(", ")); process.exit(0); }
+
+          const urlTable = `https://api.airtable.com/v0/${process.env.AIRTABLE_BASE_ID}/${encodeURIComponent(process.env.AIRTABLE_TABLE)}`;
+          const enTetes = { Authorization: `Bearer ${process.env.AIRTABLE_TOKEN}`, "Content-Type": "application/json" };
+
+          // 1. Lire les inscrits qui ont accepté les rappels et ne sont pas encore venus
+          const formule = `AND({${COL.consentement}}, NOT({${COL.venu}}), NOT({${COL.j10}}))`;
+          let inscrits = [], offset;
+          do {
+            const u = new URL(urlTable);
+            u.searchParams.set("filterByFormula", formule);
+            if (offset) u.searchParams.set("offset", offset);
+            const r = await fetch(u, { headers: enTetes });
+            if (!r.ok) throw new Error(`Airtable ${r.status} : ${await r.text()}`);
+            const d = await r.json();
+            inscrits.push(...d.records);
+            offset = d.offset;
+          } while (offset);
+
+          // 2. Choisir la relance de chacun selon l'ancienneté de l'inscription
+          const jours = (iso) => Math.floor((Date.now() - new Date(iso)) / 86400000);
+          const aFaire = [];
+          for (const rec of inscrits) {
+            const f = rec.fields, n = jours(f[COL.date]);
+            if (!f[COL.email] || Number.isNaN(n)) continue;
+            if (n >= 10 && n <= 30 && !f[COL.j10]) aFaire.push({ rec, type: "j10" });
+            else if (n >= 3 && n < 10 && !f[COL.j3]) aFaire.push({ rec, type: "j3" });
+            // > 30 jours : on ne relance plus (évite d'écrire à tout l'historique au lancement)
+          }
+          console.log(`${inscrits.length} inscrits éligibles, ${aFaire.length} relance(s) à envoyer aujourd'hui.`);
+
+          // 3. Envoyer puis cocher dans Airtable
+          let ok = 0;
+          for (const { rec, type } of aFaire) {
+            const f = rec.fields;
+            const m = MESSAGES[type]({ prenom: f[COL.prenom], ville: f[COL.ville] });
+            const cible = String(f[COL.email]).replace(/(.).*@/, "$1***@"); // jamais d'adresse en clair dans les logs
+            if (test) { console.log(`[test] ${type} → ${cible} : ${m.sujet}`); continue; }
+
+            const envoi = await fetch("https://api.brevo.com/v3/smtp/email", {
+              method: "POST",
+              headers: { "api-key": process.env.BREVO_API_KEY, "Content-Type": "application/json" },
+              body: JSON.stringify({
+                sender: { name: "Activ'Action", email: process.env.EXPEDITEUR_EMAIL },
+                to: [{ email: f[COL.email], name: f[COL.prenom] || undefined }],
+                subject: m.sujet,
+                textContent: m.texte + PIED,
+              }),
+            });
+            if (!envoi.ok) { console.log(`Échec ${type} → ${cible} : ${envoi.status} ${await envoi.text()}`); continue; }
+
+            const maj = await fetch(`${urlTable}/${rec.id}`, {
+              method: "PATCH", headers: enTetes,
+              body: JSON.stringify({ fields: { [COL[type]]: true } }),
+            });
+            if (!maj.ok) console.log(`Envoyé mais non coché dans Airtable (${cible}) : ${maj.status}`);
+            ok++;
+            console.log(`${type} envoyé → ${cible}`);
+          }
+          if (!test) console.log(`${ok}/${aFaire.length} relance(s) envoyée(s).`);
+          EOF
+          node relances.mjs

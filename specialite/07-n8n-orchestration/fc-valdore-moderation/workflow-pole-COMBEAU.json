@@ -1,0 +1,2635 @@
+{
+  "name": "FC_Valdore_Justine",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes"
+            }
+          ]
+        }
+      },
+      "id": "ede38c41-05a2-44e6-a2d0-c825fb524e83",
+      "name": "Toutes les 5 minutes",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        864
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "cfg1",
+              "name": "url_validation",
+              "value": "https://VOTRE-N8N/webhook/moderation-validation",
+              "type": "string"
+            },
+            {
+              "id": "cfg2",
+              "name": "max_par_passage",
+              "value": 20,
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "34abc85b-1b66-4cd7-9f12-dbf32b6ef463",
+      "name": "Configuration",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        224,
+        864
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "cachedResultName": "commentaires_traites",
+          "mode": "list",
+          "value": "nbgfjj45XpnIq1tz"
+        },
+        "returnAll": true
+      },
+      "id": "9a1661b6-732f-4153-ae9c-a2c64bd58868",
+      "name": "Lire les commentaires deja traites",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        448,
+        864
+      ],
+      "executeOnce": true,
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "VOTRE_ID_GOOGLE",
+          "mode": "list",
+          "cachedResultName": "Commentaires_fictifs_FC_Valdore_Justine_Combeau",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/VOTRE_ID_GOOGLE/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 818784415,
+          "mode": "list",
+          "cachedResultName": "Commentaires_fictifs_FC_Valdore_Justine_Combeau",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/VOTRE_ID_GOOGLE/edit#gid=818784415"
+        },
+        "options": {}
+      },
+      "id": "aa5152da-9675-4a4e-87a6-1666fff6fa6b",
+      "name": "Lire les commentaires (Google Sheet)",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        672,
+        864
+      ],
+      "executeOnce": true,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 1
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "f1",
+              "leftValue": "={{ $('Lire les commentaires deja traites').all().some(r => r.json.id_commentaire === $json.id_commentaire) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "false",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "dbae70ba-32ac-4787-9258-848654a4bd17",
+      "name": "Garder les nouveaux commentaires",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        896,
+        864
+      ]
+    },
+    {
+      "parameters": {
+        "maxItems": "={{ $('Configuration').first().json.max_par_passage }}"
+      },
+      "id": "040c10b1-3130-472c-ae19-0172f80398d4",
+      "name": "Limiter le lot (quota IA)",
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        1120,
+        864
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "cc1",
+              "name": "id_commentaire",
+              "value": "={{ String($json.id_commentaire ?? \"\").trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "cc2",
+              "name": "plateforme",
+              "value": "={{ $json.plateforme ?? \"\" }}",
+              "type": "string"
+            },
+            {
+              "id": "cc3",
+              "name": "lien",
+              "value": "={{ $json.lien ?? \"\" }}",
+              "type": "string"
+            },
+            {
+              "id": "cc4",
+              "name": "pseudo",
+              "value": "={{ $json.pseudo ?? \"\" }}",
+              "type": "string"
+            },
+            {
+              "id": "cc5",
+              "name": "texte",
+              "value": "={{ String($json.commentaire ?? \"\").trim() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "93b15336-1672-45c7-981f-1770fb136c5b",
+      "name": "Commentaire courant",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1568,
+        192
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "cachedResultName": "commentaires_traites",
+          "mode": "list",
+          "value": "nbgfjj45XpnIq1tz"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id_commentaire",
+              "keyValue": "={{ $json.id_commentaire }}"
+            }
+          ]
+        },
+        "limit": 1
+      },
+      "id": "f555decc-df10-4885-96c7-8549fc0e6e99",
+      "name": "Chercher dans commentaires_traites",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1792,
+        192
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 1
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "d1",
+              "leftValue": "={{ $json.id_commentaire ?? \"\" }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "a2052152-c683-4d9f-bf9e-0c4247226962",
+      "name": "Deja traite ?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2016,
+        272
+      ]
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "e7a8625e-0670-41af-a65e-42f3c6e807a1",
+      "name": "Boucle sur les commentaires",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        1344,
+        864
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 1
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "v1",
+              "leftValue": "={{ $('Commentaire courant').item.json.texte }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "empty",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "c513b728-5f9a-43e8-b8bb-627059be1b3d",
+      "name": "Commentaire vide ?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2240,
+        272
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "e1",
+              "name": "id_commentaire",
+              "value": "={{ $('Commentaire courant').item.json.id_commentaire }}",
+              "type": "string"
+            },
+            {
+              "id": "e2",
+              "name": "erreur",
+              "value": "Commentaire vide ou illisible : enregistré en erreur, rien envoyé à l’IA",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "5af7b7ae-a7bc-447b-9d0a-c311bf89f00d",
+      "name": "Erreur : commentaire vide",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        5056,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "cachedResultName": "commentaires_traites",
+          "mode": "list",
+          "value": "nbgfjj45XpnIq1tz"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id_commentaire": "={{ $('Commentaire courant').item.json.id_commentaire }}",
+            "plateforme": "={{ $('Commentaire courant').item.json.plateforme }}",
+            "lien": "={{ $('Commentaire courant').item.json.lien }}",
+            "categorie": "a_revoir",
+            "raison": "commentaire vide",
+            "statut": "erreur",
+            "date_detection": "={{ $now.toISO() }}"
+          },
+          "schema": [
+            {
+              "id": "id_commentaire",
+              "displayName": "id_commentaire",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "plateforme",
+              "displayName": "plateforme",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "lien",
+              "displayName": "lien",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "categorie",
+              "displayName": "categorie",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "raison",
+              "displayName": "raison",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "statut",
+              "displayName": "statut",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "date_detection",
+              "displayName": "date_detection",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "e2b567cd-2234-477c-a5d6-3f5f95767356",
+      "name": "Enregistrer en erreur",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        5280,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "webhook",
+        "content": "=⚠️ Modération FC Valdoré : erreur sur {{ $('Commentaire courant').item.json.id_commentaire || '(sans id)' }}\n{{ $('Erreur : commentaire vide').isExecuted ? 'Commentaire vide ou illisible, enregistré avec le statut erreur.' : 'Le message de validation n’a pas pu être envoyé à Léa : vérifier le salon de modération.' }}\nLe workflow continue avec le commentaire suivant.",
+        "options": {}
+      },
+      "id": "VOTRE_ID_GOOGLE",
+      "name": "Alerter #erreurs",
+      "type": "n8n-nodes-base.discord",
+      "typeVersion": 2,
+      "position": [
+        5504,
+        480
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "cachedResultName": "commentaires_traites",
+          "mode": "list",
+          "value": "nbgfjj45XpnIq1tz"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id_commentaire": "={{ $('Commentaire courant').item.json.id_commentaire }}",
+            "plateforme": "={{ $('Commentaire courant').item.json.plateforme }}",
+            "lien": "={{ $('Commentaire courant').item.json.lien }}",
+            "statut": "en attente",
+            "date_detection": "={{ $now.toISO() }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "id_commentaire",
+              "displayName": "id_commentaire",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "plateforme",
+              "displayName": "plateforme",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "lien",
+              "displayName": "lien",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "categorie",
+              "displayName": "categorie",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "raison",
+              "displayName": "raison",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "action_proposee",
+              "displayName": "action_proposee",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "discriminatoire",
+              "displayName": "discriminatoire",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "recidive",
+              "displayName": "recidive",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "brouillon",
+              "displayName": "brouillon",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "statut",
+              "displayName": "statut",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "decision",
+              "displayName": "decision",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "date_detection",
+              "displayName": "date_detection",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "date_traitement",
+              "displayName": "date_traitement",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "031b62ac-4f1d-4099-a357-f6769f00a2ef",
+      "name": "Enregistrer en attente",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        2464,
+        432
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 1
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "s1",
+              "leftValue": "={{ $('Commentaire courant').item.json.texte.toLowerCase() }}",
+              "rightValue": "(bless|malad|hôpital|hopital|hospitalis|opér|operation|fractur|entorse|infiltr|dépress|depress|croisé|ménisque|menisque|ischio|cardiaq|santé|sante|médic|medic|soins|rééduc|reeduc|traitement)",
+              "operator": {
+                "type": "string",
+                "operation": "regex"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "05e94d22-9641-47b7-a646-0d8cd1683568",
+      "name": "Filtre sante (avant IA)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2688,
+        432
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "rs1",
+              "name": "categorie",
+              "value": "sante",
+              "type": "string"
+            },
+            {
+              "id": "rs2",
+              "name": "raison",
+              "value": "Mot-clé santé détecté : envoyé à Léa sans passer par l’IA",
+              "type": "string"
+            },
+            {
+              "id": "rs3",
+              "name": "discriminatoire",
+              "value": false,
+              "type": "boolean"
+            },
+            {
+              "id": "rs4",
+              "name": "brouillon",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "rs5",
+              "name": "source",
+              "value": "filtre mots-clés",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "80f17e98-2ec1-43b0-8e16-273662e42266",
+      "name": "Resultat : sante (sans IA)",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3152,
+        416
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "pp1",
+              "name": "id_commentaire",
+              "value": "={{ $('Commentaire courant').item.json.id_commentaire }}",
+              "type": "string"
+            },
+            {
+              "id": "pp2",
+              "name": "plateforme",
+              "value": "={{ $('Commentaire courant').item.json.plateforme }}",
+              "type": "string"
+            },
+            {
+              "id": "pp3",
+              "name": "lien",
+              "value": "={{ $('Commentaire courant').item.json.lien }}",
+              "type": "string"
+            },
+            {
+              "id": "pp4",
+              "name": "pseudo",
+              "value": "={{ $('Commentaire courant').item.json.pseudo }}",
+              "type": "string"
+            },
+            {
+              "id": "pp5",
+              "name": "action_proposee",
+              "value": "={{ ({ menace: 'Signaler + masquer + conserver la preuve + prévenir la direction', insulte: 'Signaler + masquer + conserver la preuve', joueur: 'Laisser + Léa remercie elle-même', fausse_info: 'Signaler + masquer + Léa répond avec la vraie info', colere_polie: 'Laisser + répondre avec le brouillon d’excuses (à relire)', spam: 'Supprimer', ras: 'Aucune action', sante: 'Masquer (allusion à la santé) après vérification par Léa' })[$json.categorie] ?? 'À revoir par Léa' }}",
+              "type": "string"
+            },
+            {
+              "id": "pp6",
+              "name": "recidive",
+              "value": false,
+              "type": "boolean"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "343cbc39-3a9b-4fd0-a8ab-5a63c626471b",
+      "name": "Preparer la proposition",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3712,
+        416
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "78fc11d2-f021-44f3-ba67-2c3ce2690060",
+      "name": "Pause quota IA",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        2912,
+        592
+      ]
+    },
+    {
+      "parameters": {
+        "text": "={{ $('Commentaire courant').item.json.texte }}",
+        "schemaType": "manual",
+        "inputSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"categorie\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"menace\",\n        \"insulte\",\n        \"joueur\",\n        \"fausse_info\",\n        \"colere_polie\",\n        \"spam\",\n        \"ras\"\n      ],\n      \"description\": \"Une seule catégorie, la plus prioritaire\"\n    },\n    \"raison\": {\n      \"type\": \"string\",\n      \"description\": \"Justification courte en français (15 mots max), sans citer de pseudo\"\n    },\n    \"discriminatoire\": {\n      \"type\": \"boolean\",\n      \"description\": \"true si propos raciste, sexiste, homophobe ou discriminatoire\"\n    },\n    \"brouillon_reponse\": {\n      \"type\": \"string\",\n      \"description\": \"Uniquement pour colere_polie : brouillon de réponse d’excuses courtois (2 phrases max). Sinon chaîne vide.\"\n    }\n  },\n  \"required\": [\n    \"categorie\",\n    \"raison\",\n    \"discriminatoire\",\n    \"brouillon_reponse\"\n  ]\n}",
+        "options": {
+          "systemPromptTemplate": "Tu es l’assistant de modération du FC Valdoré, club de football amateur dont la communauté compte beaucoup de mineurs. Tu reçois UN commentaire publié sous une publication du club (texte seul, sans pseudo). Classe-le dans UNE seule catégorie, en respectant cet ordre de priorité si plusieurs s’appliquent :\n1. menace : menace de violence, de mort ou de représailles contre une personne ou le club.\n2. insulte : injure, propos haineux, dénigrant ou discriminatoire, même avec des fautes ou des caractères masqués.\n3. joueur : critique polie ou encouragement visant un joueur ou le staff, sans insulte.\n4. fausse_info : affirmation factuelle fausse ou non vérifiée sur le club (transfert, résultat, billetterie, horaires).\n5. colere_polie : mécontentement exprimé poliment envers le club (billetterie, organisation, résultats).\n6. spam : publicité, lien suspect, arnaque, message sans rapport.\n7. ras : commentaire normal, rien à signaler.\nL’ironie qui insulte reste une insulte. Ne rédige un brouillon d’excuses que pour colere_polie, sinon laisse brouillon_reponse vide. Ne parle jamais d’un joueur dans le brouillon. Réponds uniquement avec les champs demandés.",
+          "batching": {
+            "batchSize": 1,
+            "delayBetweenBatches": 0
+          }
+        }
+      },
+      "id": "e273a20f-0c46-47fc-9769-3b618cd6935b",
+      "name": "Classer le commentaire (IA)",
+      "type": "@n8n/n8n-nodes-langchain.informationExtractor",
+      "typeVersion": 1.2,
+      "position": [
+        3136,
+        592
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.8-flash",
+        "options": {
+          "temperature": 0.1
+        }
+      },
+      "id": "bac7f5b6-6170-4e95-aebc-2929c74a20a6",
+      "name": "Gemini (prototype, prod = Mistral)",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        3136,
+        768
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ri1",
+              "name": "categorie",
+              "value": "={{ ['menace','insulte','joueur','fausse_info','colere_polie','spam','ras'].includes(String($json.output?.categorie ?? '').toLowerCase().trim()) ? String($json.output.categorie).toLowerCase().trim() : 'a_revoir' }}",
+              "type": "string"
+            },
+            {
+              "id": "ri2",
+              "name": "raison",
+              "value": "={{ $json.output?.raison ?? 'Réponse IA illisible' }}",
+              "type": "string"
+            },
+            {
+              "id": "ri3",
+              "name": "discriminatoire",
+              "value": "={{ $json.output?.discriminatoire === true }}",
+              "type": "boolean"
+            },
+            {
+              "id": "ri4",
+              "name": "brouillon",
+              "value": "={{ $json.output?.brouillon_reponse ?? '' }}",
+              "type": "string"
+            },
+            {
+              "id": "ri5",
+              "name": "source",
+              "value": "IA",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "ccdbbb5e-a495-45cc-8485-b612585f4e83",
+      "name": "Resultat IA (controle)",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3488,
+        528
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "vs1",
+              "name": "categorie",
+              "value": "a_revoir",
+              "type": "string"
+            },
+            {
+              "id": "vs2",
+              "name": "raison",
+              "value": "IA indisponible après 3 essais : à revoir par Léa",
+              "type": "string"
+            },
+            {
+              "id": "vs3",
+              "name": "discriminatoire",
+              "value": false,
+              "type": "boolean"
+            },
+            {
+              "id": "vs4",
+              "name": "brouillon",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "vs5",
+              "name": "source",
+              "value": "secours",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "4e305516-5fa1-4909-ad73-13ff42942c6c",
+      "name": "Valeur de secours : a revoir",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3488,
+        704
+      ]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 1
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.categorie }}",
+                    "rightValue": "ras",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "RAS"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 1
+                },
+                "combinator": "or",
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.categorie }}",
+                    "rightValue": "menace",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  },
+                  {
+                    "leftValue": "={{ $json.categorie }}",
+                    "rightValue": "insulte",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "Signalement (menace, insulte)"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 1
+                },
+                "combinator": "or",
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.categorie }}",
+                    "rightValue": "joueur",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  },
+                  {
+                    "leftValue": "={{ $json.categorie }}",
+                    "rightValue": "fausse_info",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  },
+                  {
+                    "leftValue": "={{ $json.categorie }}",
+                    "rightValue": "colere_polie",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  },
+                  {
+                    "leftValue": "={{ $json.categorie }}",
+                    "rightValue": "spam",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "Moderation (joueur, fausse info, colere, spam)"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra",
+          "renameFallbackOutput": "A revoir / sante"
+        }
+      },
+      "id": "4a0f8302-3722-45a5-bc5a-8d44b75800fe",
+      "name": "Router par categorie",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        3936,
+        384
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "dataTableId": {
+          "__rl": true,
+          "cachedResultName": "commentaires_traites",
+          "mode": "list",
+          "value": "nbgfjj45XpnIq1tz"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id_commentaire",
+              "keyValue": "={{ $json.id_commentaire }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "categorie": "ras",
+            "raison": "={{ $json.raison }}",
+            "action_proposee": "Aucune action",
+            "statut": "traité",
+            "decision": "automatique (RAS)",
+            "date_traitement": "={{ $now.toISO() }}"
+          },
+          "schema": [
+            {
+              "id": "categorie",
+              "displayName": "categorie",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "raison",
+              "displayName": "raison",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "action_proposee",
+              "displayName": "action_proposee",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "statut",
+              "displayName": "statut",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "decision",
+              "displayName": "decision",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "date_traitement",
+              "displayName": "date_traitement",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "f8e224a1-b52e-4c82-99f8-d86d8878f298",
+      "name": "Clore (RAS)",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        4336,
+        144
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "cachedResultName": "commentaires_signales",
+          "mode": "list",
+          "value": "gZlYpWsF2yVllqyz"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "pseudo",
+              "keyValue": "={{ $json.pseudo }}"
+            }
+          ]
+        },
+        "limit": 1
+      },
+      "id": "8f224e2b-176d-4a28-9b9b-a9aa282e591b",
+      "name": "BONUS Verifier recidive",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        4160,
+        432
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ ...$('Preparer la proposition').item.json, recidive: Boolean($json.id_commentaire) }) }}",
+        "options": {}
+      },
+      "id": "ee497c59-bb73-4a90-bcd3-0b853b66b121",
+      "name": "BONUS Marquer recidive",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        4384,
+        432
+      ],
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "pf1",
+              "name": "lien_valider",
+              "value": "={{ $('Configuration').first().json.url_validation }}?id={{ encodeURIComponent($json.id_commentaire) }}&decision=valider",
+              "type": "string"
+            },
+            {
+              "id": "pf2",
+              "name": "lien_refuser",
+              "value": "={{ $('Configuration').first().json.url_validation }}?id={{ encodeURIComponent($json.id_commentaire) }}&decision=refuser",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "a8a4be04-e41f-4c38-b1cb-f66b08742c3b",
+      "name": "Proposition finale",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        4608,
+        480
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "dataTableId": {
+          "__rl": true,
+          "cachedResultName": "commentaires_traites",
+          "mode": "list",
+          "value": "nbgfjj45XpnIq1tz"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id_commentaire",
+              "keyValue": "={{ $json.id_commentaire }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "categorie": "={{ $json.categorie }}",
+            "raison": "={{ $json.raison }}",
+            "action_proposee": "={{ $json.action_proposee }}",
+            "discriminatoire": "={{ $json.discriminatoire }}",
+            "recidive": "={{ $json.recidive }}",
+            "brouillon": "={{ $json.brouillon }}"
+          },
+          "schema": [
+            {
+              "id": "categorie",
+              "displayName": "categorie",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "raison",
+              "displayName": "raison",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "action_proposee",
+              "displayName": "action_proposee",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "discriminatoire",
+              "displayName": "discriminatoire",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "boolean",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "recidive",
+              "displayName": "recidive",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "boolean",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "brouillon",
+              "displayName": "brouillon",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "fae86fe5-1ee1-46cc-856b-04f2796780e4",
+      "name": "Enregistrer la proposition",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        4832,
+        480
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    },
+    {
+      "parameters": {
+        "authentication": "webhook",
+        "content": "=🛡️ **Modération FC Valdoré** : {{ $('Proposition finale').item.json.id_commentaire }} ({{ $('Proposition finale').item.json.plateforme }})\nCatégorie proposée : **{{ $('Proposition finale').item.json.categorie }}**\nAction proposée : {{ $('Proposition finale').item.json.action_proposee }}{{ $('Proposition finale').item.json.recidive ? '\\n⚠️ Récidive : ce pseudo a déjà été signalé' : '' }}\nVoir le commentaire : {{ $('Proposition finale').item.json.lien }}\n✅ Valider : {{ $('Proposition finale').item.json.lien_valider }}\n❌ Refuser : {{ $('Proposition finale').item.json.lien_refuser }}",
+        "options": {}
+      },
+      "id": "VOTRE_ID_GOOGLE",
+      "name": "Prevenir Lea (Discord)",
+      "type": "n8n-nodes-base.discord",
+      "typeVersion": 2,
+      "position": [
+        5056,
+        480
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ed1",
+              "name": "erreur",
+              "value": "Message de validation non envoyé à Léa",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "59509b7f-8a1b-4199-b66f-17dec672245a",
+      "name": "Erreur : Discord injoignable",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        5280,
+        480
+      ]
+    },
+    {
+      "parameters": {
+        "path": "moderation-validation",
+        "responseMode": "responseNode",
+        "options": {
+          "ignoreBots": true
+        }
+      },
+      "id": "3773d77b-b79b-412c-8eec-86527b1e8f21",
+      "name": "Lien de validation (Lea)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        16,
+        1360
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ld1",
+              "name": "id_commentaire",
+              "value": "={{ String($json.query?.id ?? \"\").trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "ld2",
+              "name": "decision",
+              "value": "={{ String($json.query?.decision ?? \"\").toLowerCase().trim() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "38813b10-5332-4605-acc7-0068b664b396",
+      "name": "Lire la decision",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        240,
+        1360
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "cachedResultName": "commentaires_traites",
+          "mode": "list",
+          "value": "nbgfjj45XpnIq1tz"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id_commentaire",
+              "keyValue": "={{ $json.id_commentaire }}"
+            }
+          ]
+        },
+        "limit": 1
+      },
+      "id": "255191c7-2904-4a02-be58-bb5803ca7062",
+      "name": "Retrouver le commentaire traite",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        464,
+        1360
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 1
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "lv1",
+              "leftValue": "={{ $json.statut ?? \"\" }}",
+              "rightValue": "en attente",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "lv2",
+              "leftValue": "={{ [\"valider\",\"refuser\"].includes($(\"Lire la decision\").item.json.decision) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "VOTRE_ID_GOOGLE",
+      "name": "Lien valide et en attente ?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        688,
+        1360
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 1
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "ev1",
+              "leftValue": "={{ $('Lire la decision').item.json.decision }}",
+              "rightValue": "valider",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "3ca1ab34-5799-4e2b-ace1-f42522f95d30",
+      "name": "Lea a valide ?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        912,
+        1264
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "dataTableId": {
+          "__rl": true,
+          "cachedResultName": "commentaires_traites",
+          "mode": "list",
+          "value": "nbgfjj45XpnIq1tz"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id_commentaire",
+              "keyValue": "={{ $('Lire la decision').item.json.id_commentaire }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "statut": "traité",
+            "decision": "validée par Léa",
+            "date_traitement": "={{ $now.toISO() }}"
+          },
+          "schema": [
+            {
+              "id": "statut",
+              "displayName": "statut",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "decision",
+              "displayName": "decision",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "date_traitement",
+              "displayName": "date_traitement",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "b3c30b49-7d1a-4c28-a5c8-04bd9210c09f",
+      "name": "Enregistrer : validee",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1024,
+        1120
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 1
+          },
+          "combinator": "or",
+          "conditions": [
+            {
+              "id": "es1",
+              "leftValue": "={{ $('Retrouver le commentaire traite').item.json.categorie }}",
+              "rightValue": "menace",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "es2",
+              "leftValue": "={{ $('Retrouver le commentaire traite').item.json.categorie }}",
+              "rightValue": "insulte",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "8ff87e5d-2e21-40f2-9a53-72a67c92a449",
+      "name": "Menace ou insulte ?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1264,
+        1120
+      ]
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "VOTRE_ID_GOOGLE",
+          "cachedResultName": "Commentaires fictifs FC Valdoré"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Commentaires_fictifs_FC_Valdore_Justine_Combeau"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "id_commentaire",
+              "lookupValue": "={{ $('Lire la decision').item.json.id_commentaire }}"
+            }
+          ]
+        },
+        "options": {
+          "returnFirstMatch": true
+        }
+      },
+      "id": "4ea1bc1d-34f8-4c35-8f03-50d0244acc0f",
+      "name": "Lire pseudo et texte (preuve)",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1584,
+        1104
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "cachedResultName": "commentaires_signales",
+          "mode": "list",
+          "value": "gZlYpWsF2yVllqyz"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id_commentaire": "={{ $('Lire la decision').item.json.id_commentaire }}",
+            "pseudo": "={{ $json.pseudo }}",
+            "commentaire": "={{ $json.commentaire }}",
+            "categorie": "={{ $('Retrouver le commentaire traite').item.json.categorie }}",
+            "date_signalement": "={{ $now.toISO() }}",
+            "date_fin_conservation": "={{ $now.plus($('Retrouver le commentaire traite').item.json.discriminatoire ? 12 : 3, 'months').toISODate() }}",
+            "statut_plainte": "aucune plainte"
+          },
+          "schema": [
+            {
+              "id": "id_commentaire",
+              "displayName": "id_commentaire",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "pseudo",
+              "displayName": "pseudo",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "commentaire",
+              "displayName": "commentaire",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "categorie",
+              "displayName": "categorie",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "date_signalement",
+              "displayName": "date_signalement",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "date_fin_conservation",
+              "displayName": "date_fin_conservation",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "statut_plainte",
+              "displayName": "statut_plainte",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "492690fb-d5ef-403c-b76c-6ebe8571a486",
+      "name": "Conserver la preuve (commentaires_signales)",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1808,
+        1104
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 1
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "em1",
+              "leftValue": "={{ $('Retrouver le commentaire traite').item.json.categorie }}",
+              "rightValue": "menace",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "da9eb81a-7751-4e77-abc0-cc7e1c6ac273",
+      "name": "Menace ?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2016,
+        1104
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "direction@fcvaldore.example",
+        "subject": "=[FC Valdoré] Menace signalée : {{ $('Lire la decision').item.json.id_commentaire }}",
+        "emailType": "text",
+        "message": "=Bonjour,\n\nUne menace a été détectée puis validée par Léa (pôle Communauté).\nCommentaire : {{ $('Lire la decision').item.json.id_commentaire }}\nLien : {{ $('Retrouver le commentaire traite').item.json.lien }}\n\nLe commentaire est masqué et la preuve est conservée dans la table commentaires_signales (accès restreint). La décision de porter plainte vous revient.\n\nMessage automatique du workflow de modération.",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "f6d46017-121b-4ddd-b680-74095f494167",
+      "name": "Prevenir la direction (Gmail)",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        2352,
+        1088
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "=<html><body style=\"font-family:Arial;padding:24px\"><h2>FC Valdoré · Modération</h2><p>Commentaire <b>{{ $('Lire la decision').item.json.id_commentaire }}</b> : décision <b>{{ $('Lire la decision').item.json.decision === 'valider' ? 'validée' : 'refusée' }}</b>, enregistrée à {{ $now.toFormat('HH:mm') }}.</p><p>Vous pouvez fermer cette page.</p></body></html>",
+        "options": {
+          "responseCode": 200,
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Content-Type",
+                "value": "text/html; charset=utf-8"
+              }
+            ]
+          }
+        }
+      },
+      "id": "630da0c2-c06d-4dd5-a3f0-f7e51bab7c98",
+      "name": "Confirmer a Lea",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        2208,
+        1344
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "dataTableId": {
+          "__rl": true,
+          "cachedResultName": "commentaires_traites",
+          "mode": "list",
+          "value": "nbgfjj45XpnIq1tz"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id_commentaire",
+              "keyValue": "={{ $('Lire la decision').item.json.id_commentaire }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "statut": "traité",
+            "decision": "refusée par Léa",
+            "date_traitement": "={{ $now.toISO() }}"
+          },
+          "schema": [
+            {
+              "id": "statut",
+              "displayName": "statut",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "decision",
+              "displayName": "decision",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "date_traitement",
+              "displayName": "date_traitement",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "07862542-90a9-425c-88ec-fbe856313d4e",
+      "name": "Enregistrer : refusee",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1456,
+        1408
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "<html><body style=\"font-family:Arial;padding:24px\"><h2>FC Valdoré · Modération</h2><p>Ce lien est invalide ou ce commentaire a déjà été traité. Aucune action n’a été faite.</p></body></html>",
+        "options": {
+          "responseCode": 400,
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Content-Type",
+                "value": "text/html; charset=utf-8"
+              }
+            ]
+          }
+        }
+      },
+      "id": "4061d75f-9cb6-4259-8d81-35547c784739",
+      "name": "Repondre : lien invalide ou deja traite",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        912,
+        1456
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## FC Valdoré · Modération des commentaires (pôle 3)\nFlux A (haut) : toutes les 5 min, chaque nouveau commentaire est trié (filtre santé, puis IA) et une proposition part à Léa sur Discord.\nFlux B (bas) : Léa clique Valider ou Refuser, l’action est enregistrée, la preuve est conservée, la direction est prévenue si menace.\nAucune clé dans ce fichier : tout passe par les Credentials. Tables : voir README.",
+        "height": 260,
+        "width": 620,
+        "color": 7
+      },
+      "id": "02dfd24f-8898-4cd4-8333-e07bccf90213",
+      "name": "Sticky Note d905c706",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        256,
+        192
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### 01 · Lecture\nToutes les 5 min : lire le Sheet (source simulée, en production API des réseaux), écarter les commentaires déjà en base, limiter le lot (quota IA).",
+        "height": 224,
+        "width": 1280,
+        "color": 5
+      },
+      "id": "739ee38e-4c56-4ac2-a058-0b5930eaac0f",
+      "name": "Sticky Note 6b58b655",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -32,
+        768
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### 02 · Boucle et anti-doublon\nUn commentaire à la fois. Déjà dans commentaires_traites → on passe au suivant. Vide → branche d’erreur.",
+        "height": 896,
+        "width": 1056,
+        "color": 4
+      },
+      "id": "43eb49cc-01fe-4683-a368-b5f5ecd42094",
+      "name": "Sticky Note 6db8fec1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1312,
+        96
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### 03 · Enregistrer « en attente »\ndate_detection sert à mesurer l’objectif de 5 min.",
+        "height": 224,
+        "width": 160,
+        "color": 4
+      },
+      "id": "a798424a-a3fb-4c70-9d01-8d553a388782",
+      "name": "Sticky Note 812a1d9b",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2432,
+        336
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### 04 · Filtre santé AVANT l’IA\nAllusion à la santé ou doute → Léa directement, le texte ne part jamais à l’IA.",
+        "height": 512,
+        "width": 960,
+        "color": 3
+      },
+      "id": "e4a4df20-66df-42dd-b008-7824e61a2cb7",
+      "name": "Sticky Note 3b6b0976",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2656,
+        48
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### 05 · Brique IA\nTexte seul (pas de pseudo). Sortie structurée, 3 essais, puis valeur de secours « a_revoir ». Gemini pour le prototype, Mistral (UE) en production : on ne change que le sous-nœud modèle.",
+        "height": 592,
+        "width": 736,
+        "color": 6
+      },
+      "id": "dd69c8b6-c412-48eb-8ddf-1a0ed2d8a4f0",
+      "name": "Sticky Note 0e851f0e",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2880,
+        288
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### 06 · Switch par catégorie\nRAS → clos automatiquement. Les autres → proposition à Léa. BONUS : alerte récidive si le pseudo est déjà dans commentaires_signales.",
+        "height": 512,
+        "width": 832,
+        "color": 5
+      },
+      "id": "44cd5672-21ce-4c2a-ad70-8245cde07da6",
+      "name": "Sticky Note 511c4ae5",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        3680,
+        48
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### 07 · Discord à Léa\nid + catégorie + action + liens Valider / Refuser. Ni texte ni pseudo (minimisation).",
+        "height": 224,
+        "width": 608,
+        "color": 4
+      },
+      "id": "3903ba09-942c-4bfc-b11a-ade3eb85a3a1",
+      "name": "Sticky Note 37697979",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        4576,
+        384
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### ERREURS\nCommentaire vide ou Discord injoignable → alerte sur #erreurs et on continue. Panne grave (Sheet inaccessible) → Error Workflow séparé.",
+        "height": 704,
+        "width": 608,
+        "color": 2
+      },
+      "id": "0f72c3f3-72ff-4ddf-aaba-e3e682f1aa92",
+      "name": "Sticky Note b16eb476",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        5024,
+        -64
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### 08 · Validation par Léa\nAprès validation : statut « traité », preuve conservée (3 mois, 12 si discriminatoire), direction prévenue si menace. Rien n’est fait sans clic de Léa.",
+        "height": 640,
+        "width": 2624,
+        "color": 3
+      },
+      "id": "ddbd3249-d28f-4724-88c3-7a08bd89a26c",
+      "name": "Sticky Note ca50bc6b",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -32,
+        1008
+      ]
+    }
+  ],
+  "connections": {
+    "Toutes les 5 minutes": {
+      "main": [
+        [
+          {
+            "node": "Configuration",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Configuration": {
+      "main": [
+        [
+          {
+            "node": "Lire les commentaires deja traites",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lire les commentaires deja traites": {
+      "main": [
+        [
+          {
+            "node": "Lire les commentaires (Google Sheet)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lire les commentaires (Google Sheet)": {
+      "main": [
+        [
+          {
+            "node": "Garder les nouveaux commentaires",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Garder les nouveaux commentaires": {
+      "main": [
+        [
+          {
+            "node": "Limiter le lot (quota IA)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Limiter le lot (quota IA)": {
+      "main": [
+        [
+          {
+            "node": "Boucle sur les commentaires",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Commentaire courant": {
+      "main": [
+        [
+          {
+            "node": "Chercher dans commentaires_traites",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Chercher dans commentaires_traites": {
+      "main": [
+        [
+          {
+            "node": "Deja traite ?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Deja traite ?": {
+      "main": [
+        [
+          {
+            "node": "Boucle sur les commentaires",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Commentaire vide ?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Boucle sur les commentaires": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Commentaire courant",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Commentaire vide ?": {
+      "main": [
+        [
+          {
+            "node": "Erreur : commentaire vide",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Enregistrer en attente",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Erreur : commentaire vide": {
+      "main": [
+        [
+          {
+            "node": "Enregistrer en erreur",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Enregistrer en erreur": {
+      "main": [
+        [
+          {
+            "node": "Alerter #erreurs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Alerter #erreurs": {
+      "main": [
+        [
+          {
+            "node": "Boucle sur les commentaires",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Enregistrer en attente": {
+      "main": [
+        [
+          {
+            "node": "Filtre sante (avant IA)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filtre sante (avant IA)": {
+      "main": [
+        [
+          {
+            "node": "Resultat : sante (sans IA)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Pause quota IA",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Resultat : sante (sans IA)": {
+      "main": [
+        [
+          {
+            "node": "Preparer la proposition",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preparer la proposition": {
+      "main": [
+        [
+          {
+            "node": "Router par categorie",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pause quota IA": {
+      "main": [
+        [
+          {
+            "node": "Classer le commentaire (IA)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Classer le commentaire (IA)": {
+      "main": [
+        [
+          {
+            "node": "Resultat IA (controle)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Valeur de secours : a revoir",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini (prototype, prod = Mistral)": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Classer le commentaire (IA)",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Resultat IA (controle)": {
+      "main": [
+        [
+          {
+            "node": "Preparer la proposition",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Valeur de secours : a revoir": {
+      "main": [
+        [
+          {
+            "node": "Preparer la proposition",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Router par categorie": {
+      "main": [
+        [
+          {
+            "node": "Clore (RAS)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "BONUS Verifier recidive",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Proposition finale",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Proposition finale",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Clore (RAS)": {
+      "main": [
+        [
+          {
+            "node": "Boucle sur les commentaires",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "BONUS Verifier recidive": {
+      "main": [
+        [
+          {
+            "node": "BONUS Marquer recidive",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "BONUS Marquer recidive": {
+      "main": [
+        [
+          {
+            "node": "Proposition finale",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Proposition finale": {
+      "main": [
+        [
+          {
+            "node": "Enregistrer la proposition",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Enregistrer la proposition": {
+      "main": [
+        [
+          {
+            "node": "Prevenir Lea (Discord)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prevenir Lea (Discord)": {
+      "main": [
+        [
+          {
+            "node": "Boucle sur les commentaires",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Erreur : Discord injoignable",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Erreur : Discord injoignable": {
+      "main": [
+        [
+          {
+            "node": "Alerter #erreurs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lien de validation (Lea)": {
+      "main": [
+        [
+          {
+            "node": "Lire la decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lire la decision": {
+      "main": [
+        [
+          {
+            "node": "Retrouver le commentaire traite",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Retrouver le commentaire traite": {
+      "main": [
+        [
+          {
+            "node": "Lien valide et en attente ?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lien valide et en attente ?": {
+      "main": [
+        [
+          {
+            "node": "Lea a valide ?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Repondre : lien invalide ou deja traite",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lea a valide ?": {
+      "main": [
+        [
+          {
+            "node": "Enregistrer : validee",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Enregistrer : refusee",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Enregistrer : validee": {
+      "main": [
+        [
+          {
+            "node": "Menace ou insulte ?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Menace ou insulte ?": {
+      "main": [
+        [
+          {
+            "node": "Lire pseudo et texte (preuve)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Confirmer a Lea",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lire pseudo et texte (preuve)": {
+      "main": [
+        [
+          {
+            "node": "Conserver la preuve (commentaires_signales)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Conserver la preuve (commentaires_signales)": {
+      "main": [
+        [
+          {
+            "node": "Menace ?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Menace ?": {
+      "main": [
+        [
+          {
+            "node": "Prevenir la direction (Gmail)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Confirmer a Lea",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prevenir la direction (Gmail)": {
+      "main": [
+        [
+          {
+            "node": "Confirmer a Lea",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Enregistrer : refusee": {
+      "main": [
+        [
+          {
+            "node": "Confirmer a Lea",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timezone": "Europe/Paris",
+    "timeSavedMode": "fixed",
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "nodeGroups": [],
+  "tags": []
+}
