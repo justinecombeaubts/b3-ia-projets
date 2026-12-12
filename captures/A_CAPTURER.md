@@ -3,8 +3,8 @@
 Format conseillé : PNG, nommé `NN-ce-que-ça-montre.png`. Avant d'ajouter une capture, masquer les e-mails, numéros, URL de webhook et adresses de l'instance n8n.
 
 ## 01-veille-datalab
-- [ ] Le workflow de veille en entier
-- [ ] Un message de veille reçu par l'équipe (exemple d'un matin)
+- [ ] L'interface web DataLab (GitHub Pages) ou un récap de veille envoyé à l'équipe
+- [ ] Une exécution réussie du workflow GitHub Actions
 
 ## 02-nocturne-tech-softr
 - [ ] Le formulaire public « Faire une demande »

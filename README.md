@@ -20,7 +20,7 @@ Portfolio : [mon-portfolio-justine-combeau.vercel.app](https://mon-portfolio-jus
 ### Tronc commun
 | Module | Projet | Contenu |
 |---|---|---|
-| [01 · Mission client « La veille automatisée »](tronc-commun/01-veille-ia-datalab/) | Bot de veille IA pour le client DataLab (cheffe de projet et automaticienne) | Soutenance, organisation, synthèse, blind test |
+| [01 · Automatiser sa veille IA](tronc-commun/01-veille-ia-datalab/) | Mission client DataLab en équipe (cheffe de projet et automaticienne, [code](https://github.com/justinecombeaubts/data-lab)) et ColibrIA, mon serveur Discord de veille IA | Soutenance, organisation, blind test, synthèse |
 | [06 · Segmenter le marché et les cibles](tronc-commun/06-segmenter-les-cibles/) | Exercices de segmentation et de mapping | Dossier PDF |
 | [08 · Modélisation et stratégie IA](tronc-commun/08-modelisation-strategie-ia/) | Mini-TP Maison Duval et prototype « Guide des démarches » | PDF, prototype HTML |
 
