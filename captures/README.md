@@ -1,6 +1,6 @@
 # Captures des réalisations
 
-La plupart des projets tournent dans des outils sans adresse publique (n8n, Softr, FlutterFlow). Ces captures montrent ce qu'ils font, projet par projet.
+La plupart des projets tournent dans des outils sans adresse publique (n8n, Softr, FlutterFlow). Ces captures montrent ce qu'ils font, projet par projet. Les fichiers `schema-workflow-*.png` sont des schémas redessinés à partir des exports JSON n8n, et non des captures d'écran.
 
 | Dossier | Projet |
 |---|---|

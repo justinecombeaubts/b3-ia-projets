@@ -17,11 +17,11 @@ Format conseillé : PNG, nommé `NN-ce-que-ça-montre.png`. Avant d'ajouter une 
 - [ ] Une proposition de modération reçue sur Discord, **sans l'URL du webhook n8n visible**
 
 ## 07-missions-freelance
-- [ ] Le canvas n8n en entier
+- [x] Le canvas n8n en entier (schéma redessiné depuis le JSON)
 - [x] Le message Discord de validation avec le CV en PDF joint
 - [x] Le récap des missions écartées
 
 ## 07-service-client-verdane
-- [ ] Le canvas n8n en entier
+- [x] Le canvas n8n en entier (schéma redessiné depuis le JSON)
 - [ ] Une exécution réussie (vue Executions)
 
