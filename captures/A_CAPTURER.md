@@ -7,7 +7,7 @@ Format conseillé : PNG, nommé `NN-ce-que-ça-montre.png`. Avant d'ajouter une 
 - [x] Une exécution réussie du workflow GitHub Actions
 
 ## 02-nocturne-tech-softr
-- [ ] Le formulaire public « Faire une demande »
+- [x] Le formulaire public « Faire une demande » (6 étapes)
 - [ ] La table Demandes dans l'admin Softr (données de test)
 - [ ] La liste des workflows Softr publiés
 - [x] Les notifications Discord (nouvelle demande, nouveau message client)
