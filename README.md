@@ -15,7 +15,7 @@ Portfolio : [mon-portfolio-justine-combeau.vercel.app](https://mon-portfolio-jus
 | [01 · Architecture no-code et scalabilité](specialite/01-architecture-nocode/) | « Panier Local » : architecture d'une plateforme de circuits courts, de 50 à 5 000 utilisateurs | No-code, modèle de données | Dossier, livret d'exercices, schémas |
 | [02 · Connexions et services](specialite/02-connexions-et-services/) | nocturne.tech_ : app Softr d'agence connectée à Gmail, Discord et Google Calendar, avec gestion des pannes | Softr, Discord, Gmail | Présentation orale, documentation |
 | [07 · n8n orchestration avancée](specialite/07-n8n-orchestration/) | Modération des commentaires du FC Valdoré (projet noté), candidatures automatiques à des missions freelance, cahier des charges Atelier Terre & Feu, service client Verdane | n8n, Gemini, Discord, Google Sheets | Workflows JSON, cahier des charges, audit, présentations |
-| [10 · FlutterFlow](specialite/10-flutterflow/) | Mon CV sous forme d'application mobile | FlutterFlow | Captures |
+| [10 · FlutterFlow](specialite/10-flutterflow/) | Mon CV sous forme d'application mobile | FlutterFlow | Vidéo de démo, captures |
 
 ### Tronc commun
 | Module | Projet | Contenu |
