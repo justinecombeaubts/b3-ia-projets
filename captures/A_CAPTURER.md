@@ -15,7 +15,7 @@ Format conseillé : PNG, nommé `NN-ce-que-ça-montre.png`. Avant d'ajouter une 
 - [ ] L'accusé de réception reçu dans Gmail (adresse masquée)
 
 ## 07-fc-valdore
-- [ ] Une proposition de modération reçue sur Discord, **sans l'URL du webhook n8n visible**
+- [x] Une proposition de modération et une alerte de l'Error Workflow sur Discord (URL n8n floutées)
 
 ## 07-missions-freelance
 - [x] Le canvas n8n en entier (schéma redessiné depuis le JSON)
