@@ -3,7 +3,7 @@
 Format conseillé : PNG, nommé `NN-ce-que-ça-montre.png`. Avant d'ajouter une capture, masquer les e-mails, numéros, URL de webhook et adresses de l'instance n8n.
 
 ## 01-veille-datalab
-- [ ] L'interface web DataLab (GitHub Pages) ou un récap de veille envoyé à l'équipe
+- [x] L'interface web DataLab (digest du 16/10/2026, jour de la soutenance, rejoué depuis data/)
 - [x] Une exécution réussie du workflow GitHub Actions
 
 ## 02-nocturne-tech-softr
@@ -12,7 +12,7 @@ Format conseillé : PNG, nommé `NN-ce-que-ça-montre.png`. Avant d'ajouter une 
 - [x] Les workflows Softr (6 captures)
 - [x] Les notifications Discord (nouvelle demande, nouveau message client)
 - [x] Une alerte reçue sur le salon Discord #alerte (panne Gmail captée)
-- [ ] L'accusé de réception reçu dans Gmail (adresse masquée)
+- [x] L'accusé de réception reçu dans Gmail (adresse masquée)
 
 ## 07-fc-valdore
 - [x] Une proposition de modération et une alerte de l'Error Workflow sur Discord (URL n8n floutées)
@@ -24,5 +24,4 @@ Format conseillé : PNG, nommé `NN-ce-que-ça-montre.png`. Avant d'ajouter une 
 
 ## 07-service-client-verdane
 - [x] Le canvas n8n en entier (schéma redessiné depuis le JSON)
-- [ ] Une exécution réussie (vue Executions)
 
