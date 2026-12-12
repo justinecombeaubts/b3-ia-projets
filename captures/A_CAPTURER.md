@@ -4,7 +4,7 @@ Format conseillé : PNG, nommé `NN-ce-que-ça-montre.png`. Avant d'ajouter une 
 
 ## 01-veille-datalab
 - [ ] L'interface web DataLab (GitHub Pages) ou un récap de veille envoyé à l'équipe
-- [ ] Une exécution réussie du workflow GitHub Actions
+- [x] Une exécution réussie du workflow GitHub Actions
 
 ## 02-nocturne-tech-softr
 - [ ] Le formulaire public « Faire une demande »
